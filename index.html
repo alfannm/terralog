@@ -1,0 +1,369 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TerraLog · Expert Mode</title><style>*{box-sizing:border-box}body{margin:0;background:#101016;color:#f6f5fb;font:16px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark}button,input,textarea,select{font:inherit;color:inherit}a,button{cursor:pointer}a{text-decoration:none;color:#c1a6ff}button,a,.heading,.bar,nav,.stats,.stats span,.summary,.row,.actions,.filters,.eyebrow,.tick{display:flex;align-items:center;gap:10px}button{border:none;background:none;padding:0;font-size:.9rem;font-weight:550}svg{flex-shrink:0}header{background:#16161e;border-bottom:1px solid #2a2a36}.wrap{width:min(1152px,93%);margin:auto}.bar{height:76px;gap:28px}.brand{color:white;font-size:1.4rem;letter-spacing:-1px;font-weight:750;margin-right:22px}#logo{display:flex}nav{height:100%;gap:28px}nav a{font-size:.94rem;font-weight:550;color:#abaab9;height:100%;border-bottom:3px solid transparent;padding-top:3px}nav .current{color:#c6aaff;border-color:#b999ff}.search{margin-left:auto;color:#bbbaca;border:1px solid #363644;border-radius:10px;padding:8px 12px;width:178px;background:#1f1f29}kbd{margin-left:auto;border:1px solid #494957;padding:0 6px;border-radius:4px;font:13px/20px monospace}.avatar{background:#38304f;border:1px solid #665989;border-radius:50%;width:42px;height:42px;justify-content:center}main{padding:30px 0 70px}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;border:1px solid #50416b;background:#201934}.hero canvas,.hero:before{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}.hero:before{content:'';background:linear-gradient(90deg,#1c1932 0%,#211b39ee 23%,#251d4188 43%,transparent 64%);z-index:-1}.copy{padding:40px 38px 43px}.eyebrow{font-weight:550;color:#e1daef;font-size:.92rem;gap:12px}.eyebrow b{color:#f1cf91;background:#483447;padding:4px 11px;border-radius:7px;border:1px solid #785063}.eyebrow span{color:#9d8aaa}h1,h2,p{margin:0}h1{font-size:2.25rem;line-height:1.15;letter-spacing:-1.4px}.hero h1{margin:14px 0 21px;font-size:clamp(2.35rem,4.4vw,3.35rem);letter-spacing:-2px}h2{display:flex;align-items:center;gap:12px;font-size:1.33rem;font-weight:650;letter-spacing:-.6px}.stats{gap:23px;color:#d6d2e4;font-size:.94rem}.stats b{color:white;font-size:1.04rem}.stats span{gap:7px}.cols{display:grid;grid-template-columns:1.75fr 1fr;gap:24px;margin-top:24px;align-items:start}.card,dialog{background:#1a1a24;border:1px solid #30303d;border-radius:17px;padding:24px;min-width:0}.heading,.summary{justify-content:space-between}.primary,.filters button,.actions button{background:#2b2938;border-radius:9px;padding:9px 15px;justify-content:center}.primary,.actions .primary{background:#bda1ff;color:#211638;font-weight:650}.summary{margin:15px 0 10px;font-size:.89rem;color:#bbb9ca}.track{height:6px;background:#33323f;border-radius:10px;margin-bottom:13px;overflow:hidden}.track i{display:block;height:100%;background:#bb99ff;border-radius:10px}.row{border-bottom:1px solid #2e2e3b;gap:18px}.row:last-child,.slot:last-child{border:0}.box{border:1.8px solid #747487;width:21px;height:21px;border-radius:6px;flex:none;justify-content:center}.done .box,.won{background:#7fd7ae;border-color:#7fd7ae;color:#101016}.done strong{text-decoration:line-through;color:#a2a3b6}.task,.slot,.boss,.log{width:100%;text-align:left;padding:15px 0;gap:15px}.thumb{height:45px;width:45px;border-radius:10px;background:#2c2b3c;border:1px solid #3e3c51;display:grid;place-items:center;flex:none}.grow{flex:1;min-width:0;overflow-wrap:anywhere}strong{display:block;font-size:1rem;font-weight:600}small,.sub,.number{font-size:.85rem;color:#afadc0;font-weight:400}small{display:block;margin-top:2px}.task>svg,.slot>svg:last-child{color:#86859a}.tag,.number{background:#37304c;color:#cdb4ff;border-radius:7px;padding:3px 9px;font-size:.8rem}.task .tag{background:#403032;color:#f4bf8c}.number{color:#d1cede;background:#2b2a37}.boss{position:relative;padding:14px 8px;gap:15px;font-size:.97rem;border-radius:10px}.boss:before{content:'';position:absolute;top:-50%;bottom:50%;left:17px;width:2px;background:#444154}.boss:first-of-type:before{display:none}.node{width:20px;height:20px;border-radius:50%;border:2px solid #56546b;background:#1a1a24;z-index:1;display:flex;align-items:center;justify-content:center}.node.won{background:#81dbb3;border-color:#81dbb3}.won svg{width:14px;stroke-width:3}.won~small{color:#81dbb3}.active .node{background:#be9cff;border:4px solid #302744;outline:2px solid #bda1ff}.active{background:#2a243d}.active .tag{background:none;padding:0}.boss:not(.active):not(:has(.won)){color:#c0bfd1}aside .track{margin:20px 0}.recent{margin-top:24px}.log,.slot{border-bottom:1px solid #30303d}.log:last-child{border:0;padding-bottom:0}.log small{margin-left:auto}button:hover,a:hover{color:#d4bfff}.primary:hover,.actions .primary:hover{background:#d6c4ff;color:#1c1230}.box:hover{border-color:#c5a1ff}.task:hover .thumb,.guide:hover{border-color:#9174d3}.intro{margin:14px 0 24px}.hero+.intro{margin-top:32px}p{line-height:1.6;color:#bfbed1;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.gear,.guides{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.filters,.actions{flex-wrap:wrap;margin:18px 0}.filters select{width:auto;margin-left:auto}.filters .selected{background:#483765;color:#dfcdff}.guides{grid-template-columns:repeat(3,1fr);align-items:stretch}#results h2{margin:25px 0 15px}.guide{display:block;text-align:left}.guide strong{display:flex;gap:12px;align-items:center;overflow-wrap:anywhere}.guide p{font-size:1rem;font-weight:400}.empty{padding:28px;text-align:center}dialog{width:min(535px,94%);color:white;max-height:88dvh;padding:30px}dialog::backdrop{background:#05050bc9;backdrop-filter:blur(4px)}dialog h2{margin:0 30px 14px 0;overflow-wrap:anywhere}.close{position:absolute;top:22px;right:22px;padding:6px}.actions button{font-size:.89rem}label{display:block;margin:15px 0;font-size:.9rem}input,select,textarea{padding:11px 14px;font-size:1rem;background:#101019;border-radius:9px;border:1px solid #424153;width:100%;accent-color:#bc9cff}label input,label textarea,label select{margin-top:6px}textarea{min-height:96px;resize:vertical}.tick input{width:auto}form>.primary{width:100%}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#eee9ff;color:#241735;padding:12px 20px;border-radius:12px;display:none;box-shadow:0 8px 30px #0006}#hits .tag{display:none}
+@media(max-width:1000px){.bar,nav{gap:17px}.brand{margin-right:0}.search{width:auto}.search span,kbd{display:none}.cols{grid-template-columns:1.45fr 1fr;gap:15px}.card{padding:18px}.task .tag{display:none}.guides{grid-template-columns:1fr 1fr}.hero canvas{width:1000px;left:auto;right:0}.hero:before{background:linear-gradient(90deg,#1c1932 0%,#211b39c9 37%,transparent 75%)}}
+@media(max-width:820px){.bar{flex-wrap:wrap;height:auto;padding-top:12px;gap:10px}nav{order:5;width:100%;justify-content:space-between;height:46px;gap:0}nav a{font-size:.875rem}.cols,.gear{grid-template-columns:1fr}.filters select{margin:0}.hero canvas{right:-60px}.hero:before{background:linear-gradient(90deg,#201935 0%,#211b39a8 60%,transparent)}.copy{padding:30px 20px}.stats{gap:12px}.intro{flex-wrap:wrap}}
+@media(max-width:600px){main{padding-top:16px}nav a svg{display:none}.hero canvas{width:720px;height:160px;right:-76px}.hero:before{background:linear-gradient(0deg,#201934 40%,transparent 75%),linear-gradient(90deg,#2019348a,transparent 75%)}.copy{padding:96px 14px 18px}.hero h1{font-size:2rem;margin:9px 0 13px}.stats,.stats b,.eyebrow,.summary{font-size:.81rem}.stats,.stats span{gap:5px}.stats{justify-content:space-between}.stats svg{width:15px}.eyebrow b{padding:2px 6px}.card{padding:16px}.row,.task{gap:10px}.thumb{width:35px;height:36px}.thumb svg{width:23px}.guides{grid-template-columns:1fr}.filters{gap:6px}.filters button{padding:8px;font-size:.8rem}.filters select{width:100%}.boss{gap:11px}h2{font-size:1.15rem}.summary{flex-wrap:wrap}dialog{padding:20px}.primary{padding:8px 12px}.cols{margin-top:16px}.task strong{font-size:.94rem}.log{flex-wrap:wrap}.avatar{width:36px;height:36px}.search{padding:8px}}
+.art{display:inline-grid;place-items:center;flex:none;vertical-align:middle}.art img{width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 1px #0004)}.art img+svg{display:none}.art img{min-width:0}.task small{line-height:1.4}.task .thumb{height:50px;width:50px}.box{width:24px;height:24px}.details{background:#13131c;border:1px solid #313140;border-radius:13px;padding:15px;margin:16px 0}.ingredients{margin:9px 0}.ingredient,.amount,.mini,.mini span{display:flex;align-items:center;gap:10px}.ingredient{padding:13px 0;border-top:1px solid #30303a}.ingredient a{display:inline;font-weight:600;font-size:.96rem}.amount{font-size:14px;gap:6px;color:#bcb9cb;white-space:nowrap}.amount input{width:52px;padding:8px 2px;text-align:center;appearance:textfield;background:#252534}.amount input::-webkit-inner-spin-button{display:none}.fill{min-width:34px;min-height:36px;background:#38364a;border-radius:7px;justify-content:center;color:#cac4da}.fill.full{background:#85e3bc;color:#0a3027}.locked{color:#f5c480;font-weight:600;margin:0 0 10px}.mini{flex-wrap:wrap;gap:6px;margin-top:12px}.mini span{background:#282735;border-radius:6px;padding:5px 8px;gap:4px;font-size:13px}.guide>small{color:#c4a9ff;margin:12px 0}.guide p{line-height:1.5;font-size:.95rem;margin-bottom:0}.guide strong{font-size:1.05rem}.guide:hover{color:#fff}.guides{align-items:start}.guides .guide{height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:0;justify-content:flex-start}.guides .guide>small{margin-bottom:0}.guides .guide p{font-weight:400}.guides .guide .mini{margin-bottom:4px}footer{color:#aca8bc;max-width:92%;margin:0 auto 35px;text-align:center;font-size:.87rem}footer a{display:inline}.stats .art{display:inline-grid}.tag{white-space:nowrap}dialog{width:min(600px,95vw);overscroll-behavior:contain}dialog h2{font-size:1.4rem}.bar{gap:18px}.brand{margin-right:6px}.hero{background:#201837}.hero .stats{flex-wrap:wrap}#storage{margin-left:2px}.task .grow,.boss .grow,.card strong{overflow-wrap:anywhere}.filters{position:sticky;top:0;background:#101016;padding:10px 0;z-index:3}.filters button,.primary,.actions button{min-height:42px}.task .tag{display:none}.task .grow strong{font-size:1.03rem}.summary{font-size:.91rem}.box{position:relative}.box:before{content:'';position:absolute;inset:-8px}.art img+svg{display:none}.bar .search{width:145px}.search{justify-content:center}#toast{z-index:6;pointer-events:none}.boss small{font-size:.8rem}.node.won~.grow{color:#b2b1c2}.heading h2{line-height:1.3}
+@media(max-width:1050px){.bar .search{width:42px}.task .thumb{height:42px;width:42px}.row{gap:12px}}
+@media(max-width:820px){.bar{gap:9px}.cols{display:flex;flex-direction:column}.cols>*{width:100%}.hero canvas{width:850px}.filters{position:static}.bar .search{width:36px;height:36px}.avatar{width:36px;height:36px}nav a{font-size:.88rem}.task .thumb{height:40px;width:40px}.boss{min-height:56px}.intro p{font-size:.95rem}}
+@media(max-width:600px){.hero canvas{width:740px;right:-75px}.wrap{width:94%}.bar{gap:8px}.copy{padding:94px 14px 18px}.brand{font-size:1.2rem;gap:7px}.box{width:22px;height:22px}.task .grow strong{font-size:.965rem}.task small,.ingredient small{font-size:.84rem}.task{min-width:0;gap:10px;padding:14px 0}.row{gap:10px}.card{padding:15px}.filters button{padding:6px 9px}.heading{flex-wrap:wrap}.guide p{font-size:1rem}.details{padding:12px}.ingredient{display:grid;grid-template-columns:30px 1fr;gap:5px 10px}.amount{grid-column:2}.amount input{width:70px}.fill{width:42px;height:40px}.amount{gap:10px}.summary{font-size:.84rem}.summary a{padding:5px 0}.hero h1{font-size:1.95rem}.stats b{font-size:.86rem}dialog{padding:16px;width:96vw;max-height:93dvh}dialog h2{font-size:1.15rem}.close{top:14px;right:12px}.primary{font-size:.9rem}#toast{width:max-content;max-width:95vw}.actions button{min-height:44px}.intro h1{font-size:1.8rem}.bar #storage{font-size:.78rem}.stats .art{max-width:16px}nav a{font-size:.81rem}.boss{gap:10px}.search kbd{display:none}.eyebrow{gap:7px}}
+@media(max-width:375px){.task>svg{display:none}.card{padding:12px}.stats{font-size:.78rem}.filters button{padding:6px}.boss{gap:8px}.stats b{font-size:.8rem}}</style></head><body><header><div class="wrap bar"><a href="#Overview" class="brand"><span id="logo"></span>TerraLog</a><nav></nav><button class="search" aria-label="Search everything"></button><button class="avatar" aria-label="Character settings"></button></div></header><main class="wrap" id="main">Loading your world…</main><footer>Unofficial fan guide · Terraria artwork © Re-Logic · Sprites and recipes from the <a href="https://terraria.wiki.gg/" target="_blank" rel="noopener">Official Terraria Wiki</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 where applicable</a></footer><dialog></dialog><div id="toast" role="status"></div><script>const groups=['Melee','Mobility','Equipment','Bosses','Preparation','Permanent boosts','World & QoL','Later upgrades']
+const seed=[]
+function group(g,str){for(let line of str.trim().split('\n')){let [id,title,wiki,icon,note,flag]=line.split('|');seed.push({id,title,wiki,icon,note,group:groups[g],done:flag==='yes',priority:flag==='now',source:'Guide'})}}
+group(0,`
+flint|Craft the Flint|Flint|hammer|Fully charge attacks along the ground to hit multiple Destroyer segments.|now
+knife|Get the Shadowflame Knife|Shadowflame Knife|knife|Defeat Goblin Warlocks during a Hardmode Goblin Army. The knives bounce and deal melee damage from a safe distance. Useful against Queen Slime and Probes.|now
+glove|Craft the Power Glove|Power Glove|glove|Combine Feral Claws from Jungle chests with a Titan Glove from a regular Mimic at the Tinkerer's Workshop. Keep the Warrior Emblem in a separate slot.|now
+army|Summon a Goblin Army|Goblin Battle Standard|flag|Farm Goblin Scouts near either end of the world. Take 10 Tattered Cloth and 5 Wood to a Loom. Skip this if the invasion starts naturally.
+titan|Equip full Titanium armor|Titanium armor|helm|Check for the Titanium Mask to get the melee bonus. Keep this set for the mechanical bosses.|yes
+edge|Keep Night’s Edge for later|Night's Edge|knife|Save the sword for True Night’s Edge. Keep it for crafting.
+drip|Fish for the Drippler Crippler|Drippler Crippler|ball|Optional Destroyer alternative. Fish during a Blood Moon and defeat Blood Eels. Try a Chum Caster and Sonar Potions.
+dao|Craft a Dao of Pow|Dao of Pow|ball|Optional multi-hit flail. Use a Dark Shard, a Light Shard and 7 each of Souls of Light and Night at a Hardmode Anvil.
+bag|Try Fetid Baghnakhs|Fetid Baghnakhs|glove|Crimson Mimic drop. Strong at very close range. Equip knockback immunity if fighting at contact distance.
+fly|Try the Flying Knife|Flying Knife|knife|Hallowed Mimic drop. Guide it with the cursor to deal melee damage around obstacles.
+yoyo|Find an Amarok|Amarok|ball|Optional yoyo drop from enemies killed in the Snow biome in Hardmode.
+`)
+group(1,`
+wing|Craft and equip Harpy Wings|Harpy Wings|wing|Check your equipped slots first. Use 20 souls and 1 feather at a Mythril or Orichalcum Anvil. Replace the blue balloon. Fairy and Frozen Wings have the same base flight stats.|now
+souls|Collect Souls of Flight|Soul of Flight|star|Wyverns in Space drop more.|yes
+fairy|Alternative · Fairy Wings|Fairy Wings|wing|99 Pixie Dust and 20 Souls of Flight. Skip if you already have Harpy Wings. Both fly for 2.17 seconds at 35 mph horizontally.
+frozen|Alternative · Frozen Wings|Frozen Wings|wing|Ice Feather from an Ice Golem in a blizzard and 20 Souls of Flight. Same flight stats as Harpy Wings.
+boots|Upgrade to Terraspark Boots|Terraspark Boots|boot|Combine Frostspark Boots and Lava Waders. A useful exploration upgrade, optional for bosses.
+`)
+group(2,`
+shield|Set up six melee accessories|Accessories|shield|Aim for wings, mobility boots, Shield of Cthulhu, Warrior Emblem, Power Glove and Brain of Confusion or Worm Scarf. Check the Loadout tab for your actual slots.
+roll|Reforge your accessories|Modifiers|hammer|Use the Goblin Tinkerer. Favor Warding for survival or Menacing for damage. Save coins for gear you plan to keep.
+chester|Unlock Chester|Eye Bone|chest|Defeat Deerclops for the Eye Bone. Chester gives mobile access to your Piggy Bank alongside your Void Bag.
+lantern|Buy the Magic Lantern|Magic Lantern|lamp|Check the Skeleton Merchant during a full moon. Bring 10 gold. The lantern highlights nearby treasure.
+mount|Get the Gelatinous Pillion|Gelatinous Pillion|slime|Queen Slime drop. Use the Winged Slime mount for short flights and quick descents.
+hook|Get the Hook of Dissonance|Hook of Dissonance|hook|Queen Slime drop. Teleport to the hook when it latches. Keep the Ivy Whip for multi-point grappling.
+charm|Craft Charm of Myths|Charm of Myths|heart|Combine a Band of Regeneration with a Philosopher’s Stone from Mimics for healing and shorter potion cooldowns.
+cross|Find a Cross Necklace|Cross Necklace|star|Regular Mimic drop. Extends invulnerability after taking damage.
+ankh|Collect Ankh Shield components|Ankh Shield|shield|Long-term immunity project. Keep an Obsidian Shield and collect materials for the Ankh Charm.
+`)
+group(3,`
+wall|Wall of Flesh|Wall of Flesh|wall|Hardmode unlocked. Your current world is in Expert Mode.|yes
+queen|Queen Slime|Queen Slime|slime|Optional. Find a color-shifting Gelatin Crystal in the Underground Hallow. Use it in the Hallow at any time. Fight on open platforms and keep moving during her flying phase. Farm for the mount and hook.
+destroy|The Destroyer|The Destroyer|worm|Use a Mechanical Worm at dusk. Aim charged Flint attacks across segments, clear Probes with the Shadowflame Knife and dodge the head. Save Souls of Might.
+twins|The Twins|The Twins|eye|Use a Mechanical Eye at dusk. Focus Spazmatism first and avoid triggering both second phases together. Save Souls of Sight for your sword.
+prime|Skeletron Prime|Skeletron Prime|skull|Use a Mechanical Skull at dusk. Circle the head and keep clear of its spin. Save Souls of Fright.
+plant|Plantera|Plantera|flower|After all three mechanical bosses, build an arena around a pink bulb in the Underground Jungle. Stay underground in the Jungle when you break it.
+golem|Golem|Golem|helm|Use the Temple Key from Plantera. Bring Lihzahrd Power Cells to the altar in the Jungle Temple.
+cult|Lunatic Cultist|Lunatic Cultist|hood|After Golem, prepare for the lunar events before fighting the cultists at the Dungeon entrance.
+moon|Moon Lord|Moon Lord|eye|Prepare your final arena before destroying the fourth Celestial Pillar.
+`)
+group(4,`
+arena|Build a boss arena|Guide:Arena|wood|Three platforms about 200–300 blocks long, 15–20 blocks apart. Add Campfires, Heart Lanterns, a Bast Statue and honey if available. A surface Hallow arena can serve Queen Slime too.|now
+buff|Prepare five sets of boss buffs|Guide:Buffs|potion|Check the Void Vault first. Pack Ironskin, Regeneration, Swiftness, Endurance, Lifeforce and food. Add Rage or Wrath, Summoning, and Archery if using a bow.
+sharp|Refresh melee buffs|Sharpening Station|knife|Use a Sharpening Station and Bewitching Table. Use an Ichor or Cursed Flames flask for susceptible targets. The Destroyer is immune to these debuffs.
+summon|Craft a Mechanical Worm|Mechanical Worm|worm|6 Vertebrae or Rotten Chunks, 5 Iron or Lead Bars and 6 Souls of Night at a Mythril or Orichalcum Anvil. Summon at night.
+bow|Optional · Daedalus Stormbow|Daedalus Stormbow|bow|Farm Souls of Light in the Underground Hallow. Craft a Key of Light with 15 at a Work Bench. Put it alone in an empty chest and close it to fight a Hallowed Mimic. Bring Holy Arrows.
+`)
+group(5,`
+demon|Unlock a sixth slot|Demon Heart|heart|Consume the Demon Heart in Expert Mode.|yes
+hp|Reach 400 life|Life Crystal|heart|Use Life Crystals to reach 400 base life.|yes
+vital|Vital Crystal|Vital Crystal|heart|Shimmer a Life Crystal for improved regeneration.
+arc|Arcane Crystal|Arcane Crystal|star|Shimmer a Mana Crystal for improved mana regeneration.
+amb|Ambrosia|Ambrosia|fruit|Shimmer fruit for a mining speed boost.
+gummy|Gummy Worm|Gummy Worm|worm|Shimmer a Gold Worm for fishing power.
+pearl|Galaxy Pearl|Galaxy Pearl|ball|Shimmer a Pink Pearl for luck.
+loaf|Artisan Loaf|Artisan Loaf|wood|Buy from the Skeleton Merchant for increased crafting range.
+torch|Torch God’s Favor|Torch God's Favor|lamp|Complete the Torch God event underground for automatic biome torch conversion.
+`)
+group(6,`
+void|Set up Void storage|Void Bag|chest|Use the Void Bag to access the Void Vault. Keep buffs, utility tools and spare supplies here.|yes
+base|Build a base and hellevator|Hellevator|wood|Build NPC housing, storage and a shaft to the Underworld.|yes
+pylon|Expand the pylon network|Pylons|star|Start with Forest, Jungle, Desert and Ocean. Check NPC happiness and housing.
+spread|Check biome spread near towns|Biome spread|flower|Check the new Hardmode stripes near housing. Isolate vulnerable areas and prevent vines or thorns bridging gaps.
+shimmer|Locate Shimmer|The Aether|ball|Explore the Cavern layer on the Jungle side toward the ocean. Save a safe path for permanent upgrades.
+herb|Plant a potion garden|Herbs|flower|Use Planter Boxes. Start with Daybloom, Blinkroot and Moonglow.
+fish|Build a fishing pond|Fishing|hook|Aim for 300 connected water tiles for efficient fishing. Save potion fish.
+farm|Build Cavern farms|Guide:Enemy farming|wood|Set up Underground Hallow and evil biome farms for souls and drops.
+rod|Find the Rod of Discord|Rod of Discord|star|Optional rare Chaos Elemental drop in the Underground Hallow.
+phone|Work toward the Shellphone|Shellphone|star|Keep informational accessories for the Cell Phone. Save a Magic Conch and Demon Conch.
+wiki|Use the official wiki|Guide:Class setups|star|Vanilla 1.4.6.2 on Steam. Use the crafting search, Guide and Bestiary. Indie Wiki Buddy can redirect older Fandom results. Back up your world before experimenting with mods.
+`)
+group(7,`
+ex|Craft Excalibur|Excalibur|knife|After one mechanical boss, use 12 Hallowed Bars at a Hardmode Anvil. Keep for True Excalibur.
+life|Reach 500 life|Life Fruit|heart|After your first mechanical boss, collect 20 Life Fruits in the Underground Jungle. Save one extra for Aegis Fruit.
+aegis|Consume Aegis Fruit|Aegis Fruit|fruit|Shimmer an extra Life Fruit after your first mechanical boss.
+hallow|Consider Hallowed armor|Hallowed armor|helm|Holy Protection gives a periodic dodge. Keep Titanium if you prefer its shards.
+flame|Consider Flame Wings|Flame Wings|wing|After one mechanical boss, hunt Red Devils in the Underworld for a Fire Feather. Combine with 20 Souls of Flight.
+clean|Buy the Clentaminator|Clentaminator|star|After a mechanical boss, the Steampunker can move in. Use Green Solution to restore infected areas.
+mega|Optional · Megashark|Megashark|bow|After The Destroyer, combine a Minishark, Illegal Gun Parts, 5 Shark Fins and 20 Souls of Might. Budget another 20 souls for True Night’s Edge.
+pick|Craft Pickaxe Axe or Drax|Pickaxe Axe|hammer|After all three mechanical bosses, use Hallowed Bars and all three mechanical soul types to unlock Chlorophyte mining.
+true|Craft True Night’s Edge|True Night's Edge|knife|Combine Night’s Edge with 20 each of Souls of Might, Sight and Fright.
+cart|Minecart Upgrade Kit|Minecart Upgrade Kit|wood|Save all three Expert mechanical boss cart pieces. Combine them at a Hardmode Anvil and use the kit.
+fire|Upgrade to Fire Gauntlet|Fire Gauntlet|glove|Combine Power Glove with Avenger Emblem for Mechanical Glove, then add a Magma Stone.
+turtle|Craft Turtle armor|Turtle armor|helm|Mine Chlorophyte and hunt Giant Tortoises for shells before Plantera. Keep the set for Beetle armor after Golem.
+terra|Build the Terra Blade|Terra Blade|knife|Upgrade Excalibur with Chlorophyte. Combine both True swords with a Broken Hero Sword after Plantera.
+solar|Finish the melee build|Zenith|star|After Golem aim for Beetle armor. Save all Zenith swords and collect Luminite and Solar Fragments for Solar Flare armor after Moon Lord.
+`)
+const slots=['Head','Chest','Legs','Accessory 1','Accessory 2','Accessory 3','Accessory 4','Accessory 5','Accessory 6','Pet','Light pet','Minecart','Mount','Hook','Main weapon','Backup weapon']
+const targets=['Titanium Mask','Titanium Breastplate','Titanium Leggings','Defensive Expert accessory','Power Glove','Frostspark Boots','Shield of Cthulhu','Harpy Wings','Warrior Emblem','Chester','Magic Lantern','Minecart Upgrade Kit','Gelatinous Pillion','Hook of Dissonance','Flint','Shadowflame Knife']
+const initial={life:400,mana:220,defense:55,gear:['Titanium · check headpiece','Titanium Breastplate','Titanium Leggings','','','Blue boots · verify','Shield of Cthulhu','Blue balloon · verify','Warrior Emblem','Ornate Shadow Key · verify','Crimson Heart','Minecart · verify','','Ivy Whip · verify','','']}
+
+const specs={}, forge='Adamantite or Titanium Forge', anvil='Mythril or Orichalcum Anvil', bench="Tinkerer’s Workshop"
+function item(id,name,method,parts='',gate='',wiki=''){
+specs[id]={name,method,parts:parts?parts.split('|').map(p=>{let [qty,label,hint]=p.split(':');return {qty:+qty,label,hint}}):[],gate,wiki}}
+const bar=':Hallowed Bar:Defeat any mechanical boss',metal='5:Iron or Lead Bar:Smelt ore at a Furnace',light=':Soul of Light:Defeat enemies in the Cavern Hallow',night=':Soul of Night:Defeat enemies in Cavern Corruption or Crimson',wingBase='20:Soul of Flight:Wyverns in Space|1:',gem='6:Rotten Chunk or Vertebra:Eaters of Souls or Crimeras|'+metal+'|6'+night
+const mech=(n)=>n+':Soul of Might:The Destroyer|'+n+':Soul of Sight:The Twins|'+n+':Soul of Fright:Skeletron Prime'
+item('flint','Flint',forge,'24:Titanium or Adamantite Bar:Smelt Hardmode ore at the forge|20:Hellstone Bar:Combine Hellstone and Obsidian at a Hellforge')
+item('knife','Shadowflame Knife','Goblin Warlock · 33.3% in Expert','1:Goblin Battle Standard:Optional if an invasion starts naturally')
+item('glove','Power Glove',bench,'1:Feral Claws:Ivy Chests in the Underground Jungle or Jungle fishing crates|1:Titan Glove:Regular Hardmode Mimics in the Cavern layer')
+item('army','Goblin Battle Standard','Loom','10:Tattered Cloth:Goblin Scouts in the outer regions of the surface|5:Wood:Chop trees')
+item('titan','Titanium Mask',anvil+' · full set','59:Titanium Bar:Smelt Titanium Ore at a Hardmode Forge')
+item('edge',"Night's Edge",'Demon or Crimson Altar',"1:Light’s Bane or Blood Butcherer:Craft from Demonite or Crimtane Bars|1:Muramasa:Locked Gold Chests in the Dungeon|1:Blade of Grass:Craft from Underground Jungle materials|1:Volcano:Forge with Hellstone Bars")
+item('drip','Drippler Crippler','Blood Eel · Blood Moon fishing')
+item('dao','Dao of Pow',anvil,'1:Dark Shard:Dark or Blood Mummies in an evil desert|1:Light Shard:Light Mummies in a Hallowed Desert|7'+night+'|7'+light)
+item('bag','Fetid Baghnakhs','Crimson Mimic · Underground Crimson')
+item('fly','Flying Knife','Hallowed Mimic · Underground Hallow')
+item('yoyo','Amarok','Enemy drop · Snow biome')
+item('wing','Harpy Wings',anvil,wingBase+'Giant Harpy Feather:Rare Harpy drop near floating islands')
+item('souls','Soul of Flight','Wyverns · Space layer')
+item('fairy','Fairy Wings',anvil,wingBase.replace('1:','99:')+'Pixie Dust:Pixies in the surface Hallow')
+item('frozen','Frozen Wings',anvil,wingBase+'Ice Feather:Ice Golems in a surface blizzard')
+item('boots','Terraspark Boots',bench,'1:Frostspark Boots:Lightning Boots and Ice Skates|1:Lava Waders:Combine Obsidian Water Walking Boots, Lava Charm and Obsidian Rose')
+item('shield','Shield of Cthulhu','Expert · Melee loadout','1:Shield of Cthulhu:Eye of Cthulhu treasure bag|1:Warrior Emblem:Wall of Flesh treasure bag|1:Power Glove:Combine Titan Glove and Feral Claws|1:Harpy Wings:Or another wing set|1:Frostspark Boots:Or upgraded Terraspark Boots|1:Brain of Confusion or Worm Scarf:Expert Brain of Cthulhu or Eater of Worlds')
+item('roll','Goblin Tinkerer','NPC · Rescue in the Cavern layer')
+item('chester','Eye Bone','Deerclops · Snow biome')
+item('lantern','Magic Lantern','Skeleton Merchant · Cavern layer','10:Gold Coin:Look during a full moon')
+item('mount','Gelatinous Pillion','Queen Slime · Hallow','','queen')
+item('hook','Hook of Dissonance','Queen Slime · Hallow','','queen')
+item('charm','Charm of Myths',bench,"1:Band of Regeneration:Underground Gold Chests|1:Philosopher's Stone:Regular Hardmode Mimics")
+item('cross','Cross Necklace','Regular Mimic · Cavern layer')
+item('ankh','Ankh Shield',bench,'1:Obsidian Shield:Cobalt Shield and Obsidian Skull|1:Ankh Charm:Armor Bracing, Medicated Bandage, The Plan, Countercurse Mantra and Reflective Shades')
+item('wall','Wall of Flesh','Underworld · Guide Voodoo Doll')
+item('queen','Queen Slime','Optional · Hallow, any time','1:Gelatin Crystal:Look for a shifting pink-blue crystal on Pearlstone or Pink Ice in the Underground Hallow')
+item('destroy','The Destroyer','Mechanical Worm · night',gem)
+item('twins','The Twins','Mechanical Eye · night','3:Lens:Demon Eyes at night|'+metal+'|6'+light)
+item('prime','Skeletron Prime','Mechanical Skull · night','30:Bone:Dungeon skeletons|'+metal+'|3'+light+'|3'+night)
+item('plant','Plantera','Underground Jungle · break a bulb','','all')
+item('golem','Golem','Jungle Temple · Lihzahrd Altar','1:Lihzahrd Power Cell:Temple chests or enemies','plant')
+item('cult','Lunatic Cultist','Dungeon entrance · defeat the cultists','','golem')
+item('moon','Moon Lord','Defeat all four Celestial Pillars','','cult')
+item('arena','Campfire','Suggested arena supplies','600:Wood Platform:Three rows of 200. Add length if needed.|2:Campfire:10 Wood and 5 Torches each, by hand|2:Heart Lantern:1 Life Crystal and 4 Chains each, by hand')
+item('buff','Ironskin Potion','Five fights · Placed Bottle or Alchemy Table','5:Ironskin Potion:Bottled Water, Daybloom and Iron or Lead Ore|5:Regeneration Potion:Bottled Water, Daybloom and Mushroom|5:Swiftness Potion:Bottled Water, Blinkroot and Cactus|5:Endurance Potion:Bottled Water, Armored Cavefish and Blinkroot|5:Lifeforce Potion:Bottled Water, Prismite, Moonglow, Shiverthorn and Waterleaf|5:Cooked Fish:Cook Bass at a Cooking Pot')
+item('sharp','Sharpening Station','Underground Cabins in the Jungle')
+item('summon','Mechanical Worm',anvil,gem)
+item('bow','Daedalus Stormbow','Hallowed Mimic · Key of Light recipe','15'+light)
+item('demon','Demon Heart','Expert Wall of Flesh treasure bag')
+item('hp','Life Crystal','Underground and Cavern layers')
+for(let [id,name,ingredient,hint] of [['vital','Vital Crystal','Life Crystal','Find underground'],['arc','Arcane Crystal','Mana Crystal','Craft with 5 Fallen Stars'],['amb','Ambrosia','Apple','Shake Forest trees for fruit'],['gummy','Gummy Worm','Gold Worm','Catch with a Bug Net'],['pearl','Galaxy Pearl','Pink Pearl','Open Oysters from fishing in an Oasis'],['aegis','Aegis Fruit','Life Fruit','Underground Jungle after a mechanical boss']])item(id,name,'Throw into Shimmer','1:'+ingredient+':'+hint,id==='aegis'?'one':'')
+item('loaf','Artisan Loaf','Skeleton Merchant · check different moon phases')
+item('torch',"Torch God's Favor",'Survive the Torch God event','101:Torch:Place close together below the surface and dodge the flames')
+item('void','Void Bag','Demon or Crimson Altar','30:Bone:Dungeon skeletons|15:Jungle Spores:Glowing plants in the Underground Jungle|30:Shadow Scale or Tissue Sample:Eater of Worlds or Brain of Cthulhu')
+for(let [id,name,method] of [['base','Wooden Door','Forest · base project'],['pylon','Forest Pylon','Buy from a happy town NPC'],['spread','Purification Powder','Dryad · protect towns'],['shimmer','Bottomless Shimmer Bucket','Aether · Jungle side of world'],['herb','Daybloom','Dryad · buy Planter Boxes'],['fish','Golden Fishing Rod','Build a pond · fishing project'],['farm','Water Candle','Cavern layer · farming project'],['rod','Rod of Discord','Chaos Elemental · Underground Hallow'],['wiki','Book','Vanilla tools and references']])item(id,name,method)
+item('phone','Shellphone',"Tinkerer’s Workshop",'1:Cell Phone:PDA and Magic Mirror or Ice Mirror|1:Magic Conch:Underground Desert chests or Oasis crates|1:Demon Conch:Fish in lava')
+item('ex','Excalibur',anvil,'12'+bar,'one')
+item('life','Life Fruit','Underground Jungle','20:Life Fruit:Search Jungle grass with Spelunker Potions. Each adds 5 life.','one')
+item('hallow','Hallowed Mask',anvil+' · full set','54'+bar,'one')
+item('flame','Flame Wings',anvil,wingBase+'Fire Feather:Red Devils in the Underworld','one')
+item('clean','Clentaminator','Steampunker · buy with Green Solution','','one')
+item('mega','Megashark',anvil,'1:Minishark:Arms Dealer|1:Illegal Gun Parts:Arms Dealer at night|5:Shark Fin:Sharks in the Ocean|20:Soul of Might:The Destroyer','destroy')
+item('pick','Pickaxe Axe',anvil,'18'+bar+'|'+mech(1),'all')
+item('true',"True Night's Edge",anvil,"1:Night's Edge:Combine the four swords at an evil altar|"+mech(20),'all')
+item('cart','Minecart Upgrade Kit',anvil,'1:Mechanical Wheel Piece:Expert mechanical boss treasure bags|1:Mechanical Wagon Piece:Expert mechanical boss treasure bags|1:Mechanical Battery Piece:Expert mechanical boss treasure bags','all')
+item('fire','Fire Gauntlet',bench+' · combine in stages','1:Power Glove:Combine with Avenger Emblem for Mechanical Glove|1:Avenger Emblem:Any class emblem and 5 each of Might, Sight and Fright|1:Magma Stone:Hellbats and Lava Bats in the Underworld. Add to Mechanical Glove.','all')
+item('turtle','Turtle Helmet',anvil+' · full set','54:Chlorophyte Bar:Mine Chlorophyte in the Underground Jungle|3:Turtle Shell:Giant Tortoises in the Jungle','all')
+item('terra','Terra Blade',anvil,"1:True Night's Edge:Night’s Edge and 20 each of the mechanical souls|1:True Excalibur:Excalibur and 24 Chlorophyte Bars|1:Broken Hero Sword:Mothron during a Solar Eclipse after Plantera",'plant')
+item('solar','Zenith',anvil,'1:Copper Shortsword:Craft with Copper Bars|1:Enchanted Sword:Enchanted Sword Shrines|1:Starfury:Skyware Chests|1:Bee Keeper:Queen Bee|1:Terra Blade:Combine the two True swords and a Broken Hero Sword|1:Seedler:Plantera|1:The Horseman’s Blade:Pumpking during a Pumpkin Moon|1:Influx Waver:Martian Saucer|1:Star Wrath:Moon Lord|1:Meowmere:Moon Lord','moon')
+
+const embedded={"Warrior_Emblem.png":"data:image/webp;base64,UklGRswAAABXRUJQVlA4TL8AAAAvG8AGEGegJpLVChEIwBCqEYAEOob6m6SKDcUAgEYJ9AsgoWAjOQUSGMA9pbXtNDkZICquwUI4FmcMdG9i/gMAvF96k4OZ7CpnY4ZUt6jvD0EcITGWBAwBsI1UhSlUYQpTOIUpTCEKUYhCFWJ1XxEi+j8BERG6M16/UZlpm+xQ8tEdSkpV5xyzpwprdChZENZYh+YvExN7Lqhrzw0VrT80hbGhKuavoLEwL4ip6IAA9QTNRys65EzbYkeEHuP1CwA=","Flint.png":"data:image/webp;base64,UklGRsoBAABXRUJQVlA4TL4BAAAvRUAQEKegNJKt5luSpn9KgEqizxmN/W0wDQAgDZaI2viB60l2DXN3H9vYthJFaMhQBv1X4loAmbO+8x/4sPBLlghx63R3SwWlDuerpMbHSRmYCf/fdc1rgN5Udy3qdBJaI5SSjDM2MkByG8mR1HbWb/v//7WQ7Waq5ixF9N+R20aOxEnCTk+fJuwbtqcso7rdXMoxOvCP5uL19aeexxyWsoyupHOcx+SH3+TjmZVGEyOajLWyWQ6AgVgxBkYnF76JXQ4Yw3IE4gTfLEBpBo5j4Chi5eIFgR6NWoEOyMVzE2JANNDTWlGjHSXRNSz7iJXOURGv68jGE5ej6GmsqWg9GlWWBUhhT6s2asc/sI+SLPz44eS+Wjv2z6LGCXLxrPpx76hipJ8oi0JCR2tPvOe/dovWaBkWPoRUbmoPrIym4ItPH366H5yL+8Mm9fgpPIt4x+fj7rCV6+/MNiy5uXtn3flHFq+FvFwvWLn3tuxoTIC8TeoCbN4zkMLcxSdt5TlfthTm5fL8T1tSmKtJ3dczoyJHk0fzPzvyM6mhXrTkBGB/Z5UOBn6dSW0Ocuh/Rt+Df1L5Hijs6x1QAH0DBA==","Demon_Heart.png":"data:image/webp;base64,UklGRsoAAABXRUJQVlA4TL4AAAAvHUAHEF+gJgAIxr/XJYIO+neQQhy1kWxQ78V+TRBJ9d+VjBk1kWw1v8qp+iXJAxYQj6v5DwDQGXvdN+G7VI1FKUHHD6vtP5MHHMK2Y0lP4SlE4Sm0QhSeQhSi0AqtsHjzSy1BRP8nAICEq4TbLzoPRxM6wr2OJnYrAhHqPRHetpn2dkws/04t18k1gfA5Va7KwDemXFXldir5CWC6tu1cBAagtl0tYoSp3m4xObII9RbBNUEAkAgAHLgnPv4L","Shadowflame_Knife.png":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4TK8AAAAvDUAHEIegJpKt5gcLgT6VeKDEPgqocoUAhKgJAKThgpcW9L/og3uPAKq2tpUGqDDt3zqQnSPY5WzJmf8AAOPIvoTzQ7lOfSgxaTrIj75lC75bkusCpuv1LaPnhRkYNJKkaO+Z//3rPcor6I7o/wREdpHqOk3o/2aGLPRa7AUzqxDFlgmFfp+9Llc/Vy/b9ODlEw4uWx5ONw/09KEleLg8vYSgDW53NIpto/1AqS4BAA==","Amarok.png":"data:image/webp;base64,UklGRp4AAABXRUJQVlA4TJEAAAAvHUAGEDdAJmCx/kGE8SvgF0EPRW3bQOXPp+9reDYKI5C0WZH3z/AKD3Ne4DD/AfDf8arySDZ0BoaMJAlahVVYhVEYhVFof4e7/983iOj/BNQdoN6+ghDbsAEToul22OgQxVZ7gQ6Z2JLafJuQju0/ZNuaf7yii+xk8q1QcEuJTC2gxDMjZ6MKgu1ArZwA9fYJAA==","Drippler_Crippler.png":"data:image/webp;base64,UklGRjQBAABXRUJQVlA4TCgBAAAvI8AHEIegKJLk5P5hBeciJCHeohRfDD6URrLV/CqSSv7Pt1AkPdENPmkURZLUXCJnAdRpwAKGkYEinlTNfwCA/l5U9eujkdGWEU1UDogqLK/Jor9Ic4p72+PyAFY/DBAjSY7bQMYdwJ/MP13qhROYiej/BJSvJlB+/qsEgs2TfPpfkoXJZrcZTHbhPySBNqGq0G0mMFqyMBlUy0sNNrvJOLuadLVa2NUbBCfNYKTV3Unt7s4EzyCA8nQMCCYfQLcZlJfBZLc6yq42H5wcbHaTAJ5pc5Td1Znu5sGfl7fdmWoBAi2MAarN7uZlt5lUtQBBt1kd5b472dVmUi0vtZmMtLtazae6W70FiWp5OoYq6G4V9BYkgZaXYzzXmdtzTbR8PAYob/p0JA==","Flying_Knife.png":"data:image/webp;base64,UklGRuwAAABXRUJQVlA4TN8AAAAvGUAIEI+gJrKdKJeBTJREXyzhhvaGEgFUDDaURrLV/Pk6YSmAKuiBkrPEoXMTaKWRbDX2k4OERmgATaNUQCXInCwWM/+R74sDLJPtVzTrfX8UF2m4BL70BCLtQAKTcRxutywGrxnxHYPDto0c6XLccHf9d/tpd/EFSBH9n4Dn6yjFy2mHtqUdmxBta3RztLXBzcG2QAejFP0v2jEK0ZZAV6MULXWqlxN6qm3oDOwc7MyA1gtmdi41eKmQCdbRyx0N6mJQL0GDNR58C4lbeAhvoc7nRM9LyTq37UHiKf4LAA==","Dao_of_Pow.png":"data:image/webp;base64,UklGRtYAAABXRUJQVlA4TMkAAAAvH8AHEG9gpo2UzzvgmX7GA2HHvxuCFkWRpDgUDoKApAINKMF/FVx4KYokxaFwkIMAHFz6n383CJj/AAAxfx31GxGlCDELIlfDVHa+yad7cSQwhGy7zlG4ClGowlV4ClWIQhWiEIWnEIXSfF8NIvo/AdwaYd5+UiqUqlMY4VCV01yVLkLcO1RhFEYXnC5Ae09zLwq0Z8/0jULfHD0iZ/qC+Ia2yJjm6nQB2uY0wFohCoymEaxxNioAA6xxNKqua5yNP9Y4G7/QGkUA","Fetid_Baghnakhs.png":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4TK8AAAAvH0AHEE+gGJIkae7TYRDmtS7rvgKrpKCNFOZVsIcE5OAZCahREskK9dwHB54hEf0dFagw/wGAnfmTKpNS6C6j7dx7f+4uMATANkwUolCFKVShClWIQhQKvK83iOj/BOBqm8TXJ2tG5p41ErlXkkxJXArL1MyMuBJlUzOSZiWyGZZMWjtd6ZIJ0BtRnV0yAYBYOJ1d5cT1Kaq78jD2sitPBn6ocyqwh6iMwB+IwOMLAA==","Titanium_Mask.png":"data:image/webp;base64,UklGRsAAAABXRUJQVlA4TLMAAAAvGcAFEGegqrYNSwNf9P8WQgYBBLA0eM7UUBvZSsQZ0n9TxKCmt/bgDJsAANKgJ/2buVZwZ5v/AAB+/PV5dDjpFHLEkdg/yipvQroSOi0ycAjbjiU9hShEIQqtEIUoRKEVnkIUnsJY7SeDENH/CQDmK2YGm6kwi5gyzgbqPm0xx3aQqjpYsZrPy8u8WkyZRZCkcwP1aYtO91xhqjr8kWuHGarTPV+ARJLJNwDdyxRegSRhAwA=","Daedalus_Stormbow.png":"data:image/webp;base64,UklGRjIBAABXRUJQVlA4TCUBAAAvHUAPEI+gJpLc5ntFIOIPwL1rdxmBCUg01NS208jJiY3EV6y1iTIioErgMHJQG9s29P9HpAAyqXbUvu962PL5j9H++iCHsF6EZKUcnZMi7+1t9qYdCXARKqhGOPg3c3UQmsFBJEmK9Px/DP7V8s7NC6iK6D8Dt40U+WiZjv4wU+22uWiLqvj59AZUQFRpUPXrjYqY0uAmhD6tuJ7qkuWmFDGRpKcZPlbc+Pk1Q8W+yM87Fdf6uC+8YACudVRq4MW1XmzuhLDgYVRJBCpgQHuiSiIACx42aoaBHn0DNdd5eBxqHe2sudrHxiVka+dkTVRZ5CgUU9rQ5CZETPkdrIGZmMznKvd5zn6Pct/fzO9GzvfqD76T5H6fM/8Lmf+jf/oPpv5/AQA=","Ironskin_Potion.png":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4TLAAAAAvC0AHEI/AKADAQnME914987szcyiKJKm5RDDAC2QjDQHZQX6hNJKthhwbohyaoxlUjgqLBsvM/Mf//R+q0axLNJcCNr/Wjmkfl5dtXGluUDsmYNwR2mM2Xu8z6GMMDBpJUnTPjP7t7t5J6I7o/wT8wA78YWZnZHGn7rV35LUOVAkzO4sKNa8jvbD6mvvRHdCfmo2J2c+608LgYZvLFtpx+dBi8KbFQ7vLwRbwAH8YAQ==","Life_Fruit.png":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4TK8AAAAvG0AGEFegJgCQhgoU4NrQ/+QCjWAQ0xht26aoqOoZ/aVo3+3Q8UkK2kaB7g4VWMG/ktcFZP4DAGFbeVeuxyDD75o37w5vIiU4BMBGkqIQhShEYRRGYRSqUIUoVPOeGYSI/k8AQBIASAJXnIkAzoyuOGtNxMnspbu9lxM7E15l6pTd7XWn+OxjV7WjG8h1VveptnDFuD7b4R0YV1U7wgMo7naEJ1DsCI+gRHgGCk8AAA==","Aegis_Fruit.png":"data:image/webp;base64,UklGRsAAAABXRUJQVlA4TLMAAAAvGcAHEFegEJIV6jm8eSh9KAJNIZowmkRURbZB3UAP8ilkZPMpADMByCggiBAiuLVdBW12z38A8L9zclNC1BJpWccI29P5DAxpawuTwhSmMIUUfoUUUpjCrxBn7R/CexH9J5ikceuZNlTZV4kbUoMfiMTIm2iUWCMyzHv9gBkjgdUoBKQTtBT9kanS+LR1+Th5H2qXOoe8pdW97COc76pNHfEL9nlWOL5V2n9Uw35Ww48+AQA=","True_Excalibur.png":"data:image/webp;base64,UklGRsIBAABXRUJQVlA4TLUBAAAvM8AMEOfANratKD9jJ9zpYieiCYqkCjsgcizA2NxI+2Ab2baS7xJZ5D+kAegNKtMGaIMGIHSYYVzbtov3c87/Y6QADehUJXqxzHWQzeY/YIbQA1hB3IEKhC1E/3ehUv54OOvifn77OC02edRowuRLnuADyQev3RD5uyiCXA+53tik1Mx4e5nv5VhWu1sYINa27SRC+Jj/YE5I/31+4+Ar4JyI/jNw20iR96DHNLePGEZrHRt1q2pkHXem6kz9lfFSAlpgwcnfGC/dVG1ZEllJzl17E5Ycjaoxe2Ht3IKVEW3URG3v2gtPyQMD0Wyc2ZLtrdDsa46m407LzQtre2sbD5RMRInekoRsYgAgosaSmAs3W47+xlgVlC2J3pYFEXXcea2gbO/rHxRRIvu5gmLpgAH9poKiaEy0PJ2fjbW9T8mWo7Eksjcbs1unbqzoffq2/sp/UuOFbFlg68yN775tJFp4Zk+tLjj5rkbHNlafPqHij9olT9GxjRf3TLhaUXsgCxBTx8wSgD3ZxgGIqGMqnNlz4cxTn0hEHXc61u54qio1m4gJLux4rSpNNMa0A973LwMQEAA=","True_Night's_Edge.png":"data:image/webp;base64,UklGRngBAABXRUJQVlA4TGwBAAAvL8ANEIegqrZt6K33NSODBHMP8cQSwPKnk6IGQCLG7/oxfowihKAABX0awTjawU1tJDmNbKRUwpsiaJQ6KYKZ/wAAJyjuDw6Y60jXGLL4nmzb846oUq1+qvLd7WpV2HMZIEa2VbeRZAP6S/2XyyDFAQo4J6L/DNw2UpSjLOPd/WGoeiS1Z3SkBXXtNlCfmrbQhpoWbUM924zu9shsNg7bUcc2D1d6ZPZjkc23uHrU882MOc6TLz1yqJtPq0cdn4xuZlxpxX9tYeWvuF6YLYzDAqMXORu9MPtRi/pdefNeSH6MalGP8PS2fAm8fVGia3G8r19bvlzsBt4sqXD49NZA4PZL9LAwR7T4qvhloD2BE4Vi9EQ/Pi0w0ILfsuQok5M53ujK849Rn9+lqMCift+sHyDDM5A8hIG+KOpRb5Oanb6Y/Zg8iQZuT74EemJ2MvncdQG93YWeSN4GnnvyJHDxpR+iAXj/5hQ7k24A","Hallowed_Mask.png":"data:image/webp;base64,UklGRsAAAABXRUJQVlA4TLMAAAAvFcAEEH+gJpKt5te/TQI+Gf8O6OgQkF3gREkAAAkfrFFd73CMKwxgh9sGIqMAABnZZNgZVBFahT2/3HWY/wAAKJSJOIde9Q/ZCjlgjnmmE3zHW1kr0azJT9vIvx4DMKetN0wUovApTOFT+BSiEIUoTKEKVajCFKaQf6lCRP+DkoBzTJyrO/Z61bNRUSX194yMlKI7/tnISJF8bDaQ6e6O2zm72vtmOHuV19WwV3reDYBjBgA=","Megashark.png":"data:image/webp;base64,UklGRgABAABXRUJQVlA4TPQAAAAvRcAGEH+gNJIk5VA+hP/xoSO56uJgG0lyIlEGmH8sshWAfLKYH0tpJEnK3YP8/DPjl+SY3fwHAYDLj386UWrKcoM6zUJ/Xy6YzwtFqhfeahOuJmHaAA4i240bUQgFURAFUSiFT8EUPoVQEIVQMIVPwRR65JiJUwAR/Z8AO5Uku3sOZuoPmJCpf0Ag9ThVEYAexzzU+ZhLMjOpMhN7AuBek5VMVZnYkyQSJPu4OAdLRWI5JYkA+/t1PosXicXdta5w576/WxtttNFGmyQ2d4+I0IqM8H1/X7YpxmbbsZCS3nHY7eoUF5WSVo1339tTJJlJdust","Rod_of_Discord.png":"data:image/webp;base64,UklGRqIAAABXRUJQVlA4TJYAAAAvIUAIED9AJmDhWxgx1JBWELmIBCBEBwyyQLfGZQ/UBEDC0ICbG2cF61p0/kMA7D69QlZ1wrY9KAbgOIpCFKIwCqsQhSrU/3MZRPR/AnSO0CeX8gXEoB+0DOWD12qR9QjkWYspeuXiKUz9TO54Zmo9wzYG6xmdbI+td3Z2XPRB2Rm7fMiOi+x32ZHR6V12dHmXHX2LvgE=","Shellphone.png":"data:image/webp;base64,UklGRh4BAABXRUJQVlA4TBIBAAAvG8AHEK/ANgCAJFzRU3Mdz/FLlzoxueXkHWwj2WrzCUldBd70QL/EVOOdQoUqQEwDAEiDO2Si9f3/gj3gdoJLmv/Y5vNft/w1WtmAnEGsif8HCcLSzsPogNYC5hLBUqXjGZyv88UNRyuroUAKKHiOvwwO2zZypM/pcuy/1sXc43e+ASmi/wzcNlLkZd6DV+x27j+HOp0ndHcBRjXbwjuExtE8F1ferLQhwGiOnouh5h24oXmuvik1zqjeyDLaWHjmabaVDwV3/uPpjYCBHDra2Hrsg4etA1mOY+EEn8JAhoXG8AxqqPiwVKg1+XJz5caXMaCxXqk40/hhJYzxIfzL1jvOgjfwYWF0N4dO6hhCGLOa","Ivy_Whip.png":"data:image/webp;base64,UklGRrYAAABXRUJQVlA4TKoAAAAvGcAHEFegJgDQBApwwlxKuLZdZbWNJDWfeUsMBbi26VNxJEnJ+R3ydPLPhLQoav4DAJRBCVnO8LXitdndhP3MeeC/3vvgELYdS7oKTyEKUYhCFFZhFUbhKURzPmmEiP5PAEAQBK9fJsMaWTkry0KpDK+UAoMmVhSPFqvqulnW7vcAYlP972KMrE1ffTWkUrmhaUCWZ3WPsHj/FpPiTIzFmZgUZ8IpDiFxCA==","Life_Crystal.png":"data:image/webp;base64,UklGRs4AAABXRUJQVlA4TMEAAAAvFUAFEIegJpIk5Ti79FzAO3j/Nt4G2mAbAEASurvB1cnV/z/yg1QTSQpDbulQgAJ6/ItKM/8RZwYukIuNF0B0ovgG8D2MO7qO/2Ydw6d5+xupzK1lDQYHkSQp0j3DzB74d8uzDqoi+o8wbduo7eZbFjX8cWPxyQCo1oWzE3+epOHbh1XHaqZ/wuYa3q2bGGlCCE0N617siol0F6YdSNdiBNzNx4GqxRdhGqbN9OvAYtUuuKo+CuGx+insyqpKaCcBAA==","Minecart_Upgrade_Kit.png":"data:image/webp;base64,UklGRngBAABXRUJQVlA4TGwBAAAvH8AHEPfAJgDAJHOXC3lJRVsCkIGTy92tBlPbthIhib+gkuj8PItKJEFi3N19mMi21eYhO1g2gUey+hKZuL6A3lWZ+Y9te5pEAwZ+9cvQoIihpNFDSl1JtQNAXFmWy34YcqpVAMbh8P0fABx2EYFfJXzEhMdtUOWQOspL6W2smL0koXJd6PuVAYJsW20bxY1Y3zFyNy5o/+t0mYgV3BvR/wkYjX/NqMLodGG1A+6C8qVCMZxuNH9d7EgWB4/okzY0Pm7J3O0o7hz8M5lpIewpPqiGWzJ3i+ltsYXwwNzqg2LyXTIEhdHpZl45kKwme16eVDMbV95c08oW6AlfOpKZPWeX7Jlu8MDcnvCkfndhQQujgz0nFbZkik+q75a0ocPHTAcUq+ELtBHePVm9ezK/LSY3/rpyzXTh3Y4DHeFcHZ0bVjMb14y28WTm3erMA3NnhslqUTPTQTW9DefqgR8yYXrbwihfqs5Vvp4O","Fire_Gauntlet.png":"data:image/webp;base64,UklGRrwAAABXRUJQVlA4TLAAAAAvGUAHEF+gqJEkNbogYfdLxyeV1LSR5CyGa3OicUyOweP/XkkAIAgLNPv/wBkqA3gx/wEA/rVuEUIZoU8zNnxjomy8g/XfAUTadgRJUYjCVyiFrxCFUiiFKJTCKDy8md0UQkT/JyC+If77H+A28IDbnOY2D06TyWmYZQLk4TIC+l6SM5Hzc04jMh/kB5bNKGRYdpWJWe1y7bJGIduyrZiFpCXpzbK9FA/k2nuX9eLvEQ=="}
+const storageKey='terralog-expert-v1'
+const seedState={tasks:seed,profile:initial,slots,targets,groups}
+let memory
+function getStore(){if(memory)return structuredClone(memory);try{const stored=JSON.parse(localStorage.getItem(storageKey));if(stored)return mergeStore(stored)}catch{}return structuredClone(seedState)}
+function saveStore(s){try{localStorage.setItem(storageKey,JSON.stringify(s))}catch{memory=s;document.querySelector('#storage').textContent='Storage unavailable · Export before closing'}}
+async function localRequest(url,opts){
+let s=getStore()
+if(opts.body){const {action,id,...patch}=JSON.parse(opts.body)
+if(action==='profile'){if(patch.slot)s.profile.gear[slots.indexOf(patch.slot)]=patch.item;else Object.assign(s.profile,patch)}
+if(action==='edit')Object.assign(s.tasks.find(t=>t.id===id),patch,{updated:Date.now()})
+if(action==='add')s.tasks.push({...patch,id:crypto.randomUUID(),source:'Personal',added:Date.now(),updated:Date.now(),icon:'star'})
+saveStore(s)}
+return {ok:true,text:async()=>JSON.stringify(s)}
+}
+function exchange(){
+show('<h2>Import & export</h2><p>Your notes, checkmarks and materials stay in this browser. Export a backup before moving the file or changing devices.</p><div class="actions">'+act('backup','Export progress')+act('portable','Save portable copy')+'</div><h2>Import suggestions</h2><p>Paste new suggestions below, one per line. Use the format <b>Task | Instructions | Wiki page</b>. Existing tasks and personal notes are preserved.</p><textarea id="paste" placeholder="Craft the Flint | Use a Titanium Forge | Flint"></textarea><label>Category<select id="bucket">'+options(state.groups,'Melee')+'</select></label>'+act('exchange','Add suggestions','primary')+'<hr><label>Restore a TerraLog backup<input id="restore" type="file" accept=".json"></label><p>Restoring replaces the current checklist and stats.</p><small id="status"></small>')
+$('#restore').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text())
+if(!Array.isArray(s.tasks)||!s.tasks.some(t=>t.id==="flint")||!s.tasks.every(t=>typeof t.title==='string'&&groups.includes(t.group)&&/^[a-z0-9-]+$/.test(t.id)&&['Guide','Personal','ChatGPT'].includes(t.source)&&(!t.icon||Object.hasOwn(sprites,t.icon)||['flag','bow','flower','hood'].includes(t.icon))&&(!t.wiki||typeof t.wiki==='string'))||!Array.isArray(s.profile.gear)||s.profile.gear.length!==slots.length||!['life','mana','defense'].every(k=>Number.isInteger(s.profile[k])))throw Error()
+if(confirm('Replace this browser’s progress with the backup?')){saveStore(mergeStore(s));modal.close();sync();notify('Backup restored')}}catch{$('#status').textContent='Choose a valid TerraLog JSON export.'}}
+}
+function importData(){
+let s=getStore(),n=0
+for(let line of $('#paste').value.split(/\n/)){let [title,note='',wiki='']=line.replace(/^\s*(?:[-*•]|\d+[.)])?\s*(?:\[ \])?\s*/,'').split('|').map(x=>x.trim())
+if(!title||s.tasks.some(t=>t.title.toLowerCase()===title.toLowerCase()))continue
+s.tasks.push({id:crypto.randomUUID(),title,note,wiki,group:$('#bucket').value,priority:true,icon:'star',source:'ChatGPT',added:Date.now(),updated:Date.now()});n++}
+if(!n){$('#status').textContent='No new tasks found.';return}saveStore(s);modal.close();sync();notify(n+' suggestions added')}
+function portable(){
+let copy=document.documentElement.cloneNode(true)
+copy.querySelector('dialog').removeAttribute('open');copy.querySelector('dialog').innerHTML='';copy.querySelector('main').textContent='Loading your world…';copy.querySelector('#toast').innerHTML='';copy.querySelector('#toast').style.display='none'
+let script=copy.querySelector('script')
+script.textContent=script.textContent.replace(/const seedState=.*?\n/,()=> 'const seedState='+JSON.stringify(state).replaceAll('<','\\u003c')+'\n')
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.download='TerraLog-'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+if(!document.querySelector('#storage'))document.querySelector('.avatar').insertAdjacentHTML('beforebegin','<button id="storage" data-a="help" style="color:#c6aaff">Import & export</button>')
+document.head.insertAdjacentHTML('beforeend','<style>@media(max-width:1050px){#storage{display:none}}@media(max-width:820px){#storage{display:block;font-size:13px}}@media(max-width:380px){#storage{display:none}}</style>')
+
+
+function mergeStore(s){let tasks=seed.map(t=>{let v=s.tasks.find(x=>x.id===t.id);if(!v)return t;return {...v,...t,...Object.fromEntries(["collected","done","priority","archived","updated","personal","dismissed"].filter(k=>k in v).map(k=>[k,v[k]])),...(v.custom?{title:v.title,note:v.note,wiki:v.wiki,group:v.group,custom:true}:{})}});return {...s,tasks:[...tasks,...s.tasks.filter(t=>!seed.some(x=>x.id===t.id))],slots,targets,groups}}
+
+const sprites={
+grass:'..g...g..g./.GGggGGggGG/GGGGGGggGGG/ggggggGgggg/bggbgGgbbgb/bobbbgbobbb/bbbobbbbobb/dobbbobbbbd/dbbodbbdobd/dddbddbbbdd',
+heart:'.rrr..rrr./rpprrrpprr/rwprrppprr/rprrrrrrrr/RrrrrrrrrR/.RrrrrrrR../..RrrrrR../...RrrR.../....RR....',
+star:'.....y...../....ywy..../....ywy..../yyyywwyyyyy/.ywwyyyyyo./..yyyyyyo../..oyyyyyo../..yyyooyo../.yyo...oyo.',
+shield:'....w..../..wwawww./wawwwwwaw/waaasssaw/waaaaassw/waaaaassw/.waaaasw./..waasw../...www...',
+hammer:'......ss.../.....swss../....swwass./...swwaasas/..swwaassss/...saass.../....sso..../....ob...../...ob....../..ob......./.ob......../bb.........',
+knife:'..........P/.........vP/........vwP/.......vwP./......vwP../.....vwP.../.y..vwP..../..yvvP...../...yP....../..byy....../.b..oy...../o..........',
+wing:'...........c/........ccca/.....ccccca./...ccwwwaa../..cwwwaaaa../.cwwaaac.../.cwaaccca../.caacca..../.aacca...../..ca.......',
+glove:'...oo.oo..../..oyooyo.oo./.ooyooyooyo./.oyooyooyo../.ooooooo..oo/oyyyyyo..oyo/oywwyyoooyo./oywwyyyoyo../.oyyyyyoo.../..oooooo..../.ooyyyo...../.ooooo......',
+slime:'...y..y..y.../...oyyyyo..../...yyyyyy..../....ppppp..../..ppwwppppp../.ppwpppppppp./.ppppppppppp./ppppdpppdpppp/ppppdpppdpppp/pPpppppppppPp/.PPpppppppPP./..PPPPPPPPP..',
+worm:'...asssa.../..asRRRsa../.asrwwwrsa./.sRwwwwwRs./.sRwwwwwRs./.asrwwwrsa./..asRRRsa../..sasssa.../.saas..aass/saas..saass/ass..saass./.ssssass...',
+wall:'rrRrrrRrRrr/rwwrrRrrwwr/wrrwrrRwrrw/wRrwrrrwRrw/rwwrrRrrwwr/RrrRRrrRrrR/rdwwwwwddrr/rdwdwdwddrR/RddwdwdwdrR/rrRrrrrrrRr',
+eye:'..ggg...rrr../.gwwwg.rwwwr./gwddwwrwddwwr/gwddwwrwddwwr/.gwwwg.rwwwr./..ggg.s.rrr../...s.s...s.../....s........',
+skull:'..aaaaaaa../.awwwwwwas./awwwwwwwwas/awwwwwwwwas/awRRawaRRas/awrrasarras/aaaasdsaaas/.sswwwwwss./...wswsw.../...asasa...',
+helm:'..aaaaaaa../.awwwwwwwa./awwwaaaaaas/wwaaassssss/waasswwwwwa/assdddaccda/assdddaccda/.assddaaaas/..asssaass./...ssssss..',
+potion:'...ooo.../...yyy.../...waw.../..waaww../.wvvvvva./awppvvvva/avvvvvvva/aPPvvvPPa/.aaaaaaa.',
+wood:'..obbbbbboo/.oyyyyyyyob/oyooooooobb/obbbbbbbbdb/bddbddbddbd/.obbbbbbbob/.byyyyyyybb/..bbbbbbbbd',
+chest:'..ooooooooo./.oyyyyyyyyyo/oybbbbbbbbby/oyboooooobby/yyyyoowoyyyy/obbboyyobbbo/oybboooobbby/oybbbbbbbbby/oooooooooooo',
+lamp:'...aaa.../..asssa../.asssssa./.ayywyya./.aywwwya./.aywwwya./.ayywyya./..asssa../...aaa...',
+ball:'...vvv.../.vvwwwvv./.vwwvvvv./vwwvvvPPv/vvvvvPPPv/vvvvPPPPv/.vPPPPPv./..vvvvv..',
+boot:'..ccccc../..aaaca../..cccca../..aaaac../..aaaaca./..acaaca./.cccccca./cwwwwwwa./aaaaaaaa.',
+fruit:'....bgG../...bgG.../.rrrbrrr./rwprrrrrr/rprrrrrrr/rrrrrrrRR/.rrrrrRR./..RR.RR..',
+hook:'.....aaaa./....aa..aa/...aa...aa/...a...aa./..aa..aa../.aa......./aa.....aa./aa..aaaaa./.aaaaaaa..'}
+const colors={g:'#57b346',G:'#adf65d',d:'#281c38',b:'#97573f',o:'#e79646',y:'#ffdb63',r:'#ff4f62',R:'#aa264b',p:'#ff96ce',w:'#fff9ee',s:'#596288',a:'#b1c8dd',c:'#5edeff',v:'#b398ff',P:'#8750c3'}
+function pixel(name,size=32){let rows=(sprites[name]||sprites.star).split('/'),a='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(colors[c])a+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+colors[c]+'"/>'}));return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 '+Math.max(...rows.map(r=>r.length))+' '+rows.length+'" shape-rendering="crispEdges">'+a+'</svg>'}
+function landscape(){
+let canvas=document.querySelector('canvas');if(!canvas)return
+let ctx=canvas.getContext('2d'),W=500,H=110,z=441,rand=()=>((z=z*16807%2147483647)/2147483647),box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+let g=ctx.createLinearGradient(0,0,0,H);['#29205d','#7149a3','#d674a1','#ffae7d','#fdcb83'].forEach((c,i)=>g.addColorStop(i/4,c));box(0,0,W,H,g)
+for(let i=0;i<148;i++){let x=rand()*W,y=rand()*54;box(x,y,1,1,'#ffeddeaa');if(i%11===0){box(x-1,y,3,1,'#ffddd2');box(x,y-1,1,3,'#ffddd2')}}
+function disc(x,y,r,c){for(let t=-r;t<=r;t++){let dx=Math.floor(Math.sqrt(r*r-t*t));box(x-dx,y+t,dx*2+1,1,c)}}
+for(let r=36;r>14;r-=5)disc(356,35,r,'#ffb99113');disc(356,35,14,'#ffedb5');disc(356,34,13,'#fff4cf')
+for(let i=0;i<36;i++){let x=rand()*W,y=26+rand()*42;for(let j=0;j<5;j++)box(x+rand()*30,y-rand()*4,8+rand()*32,1+rand()*2,'#ffbca741')}
+function pine(x,y,h,c){box(x-1,y-h,2,h,c);for(let j=0;j<5;j++){let t=y-h+j*h*.13;for(let k=0;k<h*.31;k++){let u=Math.floor(k*(.39+j*.065));box(x-u,t+k,1+2*u,1,c)}}}
+for(let j=0;j<4;j++){let c=['#805480','#583f76','#392e5e','#211e40'][j],a=62+j*13
+for(let x=0;x<W;x++){let y=a+Math.sin(x*.047+j*2)*8+Math.sin(x*.123+j)*3+Math.sin(x*.3)*1.6+rand()*2;box(x,y,1,H,c);if(j>0&&rand()<.23)pine(x,y+2,4+rand()*j*6,c)}}
+function tower(x,y,w){box(x,y,w,97-y,'#342751');for(let t=0;t<w;t+=3)box(x+t,y-2,2,3,'#342751');for(let t=y+4;t<86;t+=7)for(let i=2;i<w-1;i+=4)box(x+i,t,1,3,rand()<.45?'#ffbc75':'#644067')}
+tower(280,51,11);tower(290,62,18);tower(304,42,9);tower(313,56,7);box(308,31,1,12,'#392349');box(309,31,9,3,'#cd5086')
+for(let x of [233,252,264,461,470,485,497])pine(x,108,30+rand()*61,'#16162f')
+for(let x=361;x<W;x++){let y=86+Math.floor(Math.sin(x*.12)*2)+(x<380?Math.floor((380-x)/2)*3:0);box(x,y,1,40,'#151329');box(x,y,1,1+rand()*3,'#634168');box(x,y-1,1,1,'#ea8790');if(rand()<.35)box(x,y-3,1,3,'#df789b');if(rand()<.35)box(x,y+3+rand()*14,3,2,'#2d2240')}
+for(let x of [388,398,440,449]){box(x,79,1,7,'#7b5081');box(x-1,78,3,2,'#ffbf62')}
+let knight=['     wwwaa       ','   wwaaaaaas     ','  waasssssaas    ',' waaaaaaaasss    ',' assdddddssas    ',' ssdccdcdssas    ','  asddddssss     ','  assssaass      ','   vvvvvvvvPP    ','  awaasaaasvPPP  ','  asassssaasvPPPP','  ssasaaaassvPP P','  aassssasssvPPP ','  ssbboybsssvPPPP','   aassaaas vPPPP','   ssas sas  PPP ','  waas  waas     ','  ssss  ssss     ']
+function stamp(rows,x,y,k){for(let b of [1,0])rows.forEach((r,i)=>[...r].forEach((t,j)=>{if(colors[t])box(x+j*k-b,y+i*k-b,k+b*2,k+b*2,b?'#211631':colors[t])}))}
+stamp(knight,398,49,2);stamp(sprites.knife.split('/').map(s=>s.split('').reverse().join('')),382,54,2)
+}
+
+const names={wall:'Wall of Flesh.gif',destroy:'The Destroyer.png',twins:'The Twins.gif',prime:'Skeletron Prime.gif',plant:'Plantera.gif',golem:'Golem.gif',cult:'Lunatic Cultist.png',moon:'Moon Lord.gif',roll:'Reforge.png',shimmer:'Bottomless Shimmer Bucket.png',fish:'Golden Fishing Rod.png',herb:'Daybloom.png'}
+const aliases={'Iron or Lead Bar':'Iron Bar','Titanium or Adamantite Bar':'Titanium Bar','Shadow Scale or Tissue Sample':'Shadow Scale','Rotten Chunk or Vertebra':'Rotten Chunk','Brain of Confusion or Worm Scarf':'Worm Scarf','Light’s Bane or Blood Butcherer':"Light's Bane",'Defensive Expert accessory':'Brain of Confusion','Chester':'Eye Bone','Chlorophyte Bar':'Chlorophyte Bar','Blue boots':'Frostspark Boots','Blue balloon':'Blue Horseshoe Balloon'}
+function fileName(name){name=(aliases[name]||name).replaceAll('’',"'");return (/\.(gif|png)$/.test(name)?name:name+(/^Soul of |^Gelatin Crystal$/.test(name)?'.gif':'.png')).replaceAll(' ','_')}
+function img(name,size=32,fallback='star'){
+let file=fileName(name),src=embedded[file]||'https://terraria.wiki.gg/images/'+encodeURIComponent(file).replaceAll("'","%27")
+return '<span class="art" style="width:'+size+'px;height:'+size+'px"><img referrerpolicy="no-referrer" src="'+esc(src)+'" alt="" loading="lazy">'+pixel(fallback,size*.8)+'</span>'
+}
+document.addEventListener('error',e=>{if(e.target?.matches?.('.art img'))e.target.remove()},true)
+function sprite(t,size){return specs[t.id]?img(names[t.id]||specs[t.id].name,size,t.icon):pixel(t.icon,size)}
+function gate(t){
+let g=specs[t.id]?.gate,n=['destroy','twins','prime'].filter(done).length
+if(!g||t.done)return ''
+if(g==='one')return n?'':'Any mechanical boss'
+if(g==='all')return n===3?'':'All mechanical bosses · '+n+'/3'
+return done(g)?'':find(g).title
+}
+function have(t,i){return Math.max(0,Math.min(specs[t.id].parts[i].qty,Math.floor(+t.collected?.[i]||0)))}
+function progress(t){let a=specs[t.id]?.parts||[];return a.filter((p,i)=>have(t,i)===p.qty).length}
+function detail(t){
+let s=specs[t.id],g=gate(t)
+if(!s)return ''
+let heading=t.group==='Bosses'?'How to summon':t.id==='knife'?'Invasion setup':['shield','arena','buff','life','lantern','torch'].includes(t.id)?'Supplies':s.parts.length?'Recipe':'Where to find it'
+return '<div class="details">'+(g?'<div class="locked">After '+esc(g)+'</div>':'')+'<small>'+heading+'</small><strong>'+esc(s.method)+'</strong>'+(s.parts.length?'<div class="ingredients">'+s.parts.map((p,i)=>'<div class="ingredient">'+img(p.label,30)+'<div class="grow"><a href="https://terraria.wiki.gg/wiki/'+encodeURIComponent((aliases[p.label]||p.label).replaceAll('’',"'").replaceAll(' ','_'))+'" target="_blank" rel="noopener">'+esc(p.label)+'</a><small>'+esc(p.hint)+'</small></div><div class="amount"><input data-count="'+i+'" type="number" min="0" max="'+p.qty+'" aria-label="Collected '+esc(p.label)+'" value="'+have(t,i)+'" inputmode="numeric"><span> / '+p.qty+'</span><button type="button" class="fill '+(have(t,i)===p.qty?'full':'')+'" data-fill="'+i+'" aria-label="Toggle full amount of '+esc(p.label)+'">'+icon('check')+'</button></div></div>').join('')+'</div><small>Quantities save per task. Tap a check to fill the amount.</small>':'')+'</div>'
+}
+function itemMeta(t){
+let s=specs[t.id],g=gate(t)
+return esc(g?'After '+g:s?s.method:t.group)+(t.personal?' · Notes':'')+(s?.parts.length&&!t.done?' · '+progress(t)+'/'+s.parts.length:'')
+}
+function step(t){
+let n=['destroy','twins','prime'].filter(done).length
+let nextIds=done('moon')?['solar']:done('golem')?['cult','moon']:done('plant')?['terra','golem']:n===3?['pick','true','cart','fire','turtle','plant']:n?['life','ex','aegis','destroy','twins','prime']:['wing','flint','knife','glove','arena','buff','queen','summon','destroy']
+return t.priority||(!t.dismissed&&nextIds.slice(0,6).includes(t.id))
+}
+function guideCard(t){let s=specs[t.id];return act('view:'+t.id,'<strong>'+sprite(t,34)+esc(t.title)+'</strong><small>'+itemMeta(t)+'</small>'+(s?.parts.length?'<div class="mini">'+s.parts.map(p=>'<span title="'+esc(p.label)+'">'+img(p.label,22)+' ×'+p.qty+'</span>').join('')+'</div>':'')+'<p>'+esc(t.note||t.personal||'Open to add notes')+'</p>','card guide')}
+function autoSave(t){
+let save=()=>{let db=getStore(),row=db.tasks.find(x=>x.id===t.id);if(!row)return;row.collected=Array.from(modal.querySelectorAll('[data-count]')).map(el=>Math.min(+el.max,Math.max(0,Math.floor(+el.value||0))));row.personal=modal.querySelector('[name=personal]').value;row.updated=Date.now();saveStore(db);Object.assign(t,row);version='';render()}
+modal.querySelectorAll('[data-count]').forEach(el=>{let b=modal.querySelector('[data-fill="'+el.dataset.count+'"]');el.oninput=()=>{if(el.value!=='')el.value=Math.max(0,Math.min(+el.max,Math.floor(+el.value)));b.classList.toggle('full',el.value===el.max);save()};b.onclick=()=>{el.value=el.value===el.max?0:el.max;el.oninput()}})
+modal.querySelector('[name=personal]').onchange=save
+}
+function viewTask(t){
+form(sprite(t,40)+esc(t.title),'<small>'+esc(t.group)+' · '+esc(t.source)+'</small>'+detail(t)+'<p>'+esc(t.note)+'</p>'+(t.wiki?'<a target="_blank" rel="noopener" href="https://terraria.wiki.gg/wiki/'+encodeURIComponent(t.wiki.trim().replaceAll(' ','_'))+'">Official Terraria Wiki</a>':'')+'<div class="actions">'+act('toggle:'+t.id,t.done?'Reopen':'Mark complete','primary')+act('prio:'+t.id,icon('pin')+(step(t)?'Unpin':'Prioritize'))+'</div><label>My notes<textarea name="personal" maxlength="3000" placeholder="Materials collected, reforges, attempts…">'+esc(t.personal)+'</textarea></label><div class="actions">'+act('edit:'+t.id,'Edit task')+act('archive:'+t.id,t.archived?'Restore':'Archive')+'</div>',d=>sync({action:'edit',id:t.id,...d},'Notes saved'))
+autoSave(t)
+}
+
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),pages=['Overview','Checklist','Loadout','Field guide'],paths={Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Checklist:'M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9',Loadout:'M3 3l4 1 12 12-3 3L4 7zM13 20l7-7M18 18l4 4M4 20l5-5M3 13l7 7M15 8l4-4 3-1-1 4-4 4', 'Field guide':'M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',check:'M4 12l5 5L20 6',edit:'M4 16L16 4l4 4L8 20l-5 1zM14 6l4 4',plus:'M12 4v16M4 12h16',next:'M9 6l6 6-6 6',close:'M6 6l12 12M6 18L18 6',pin:'M12 2l3 7 7 .5-5.5 5L18 22l-6-4-6 4 1.5-7.5-5.5-5L9 9z'}
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>',esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),act=(id,label,cls='',title='')=>'<button class="'+cls+'" data-a="'+esc(id)+'" '+(title?'aria-label="'+esc(title)+'" title="'+esc(title)+'"':'')+'>'+label+'</button>',link=(p,t)=>'<a href="#'+p+'">'+t+'</a>'
+$('#logo').innerHTML=pixel('grass',32);$('.search').innerHTML=icon('search')+'<span>Search</span><kbd>/</kbd>';$('.avatar').innerHTML=pixel('helm',26)
+let state,tasks,profile,focusList,bosses,next,section,filter='All',category='All categories',q='',busy=false,version='',timer
+const find=id=>state.tasks.find(t=>t.id===id),done=id=>find(id)?.done,count=a=>a.filter(t=>t.done).length
+function notify(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').style.display='block';timer=setTimeout(()=>$('#toast').style.display='none',3000)}
+async function sync(body,msg){
+if(busy)return;busy=true
+try{let r=await localRequest('/api',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});if(!r.ok)throw Error();let v=await r.text(),s=JSON.parse(v);if(s.error)throw Error(s.error)
+if(body)modal.close()
+if(v!==version||body){state=s;version=v;render()}
+if(msg)notify(msg)
+}catch(e){if(!state)main.innerHTML='<h2>Couldn’t load your world</h2>'+act('retry','Try again','primary');else notify('Couldn’t sync. Please retry.')}finally{busy=false}}
+function row(t){return '<div class="row '+(t.done?'done':'')+'">'+act('toggle:'+t.id,t.done?icon('check'):'','box',(t.done?'Reopen ':'Complete ')+t.title)+'<button class="task" data-a="view:'+t.id+'"><span class="thumb">'+sprite(t,27)+'</span><span class="grow"><strong>'+esc(t.title)+'</strong><small>'+itemMeta(t)+(t.source==='ChatGPT'?' · ChatGPT':'')+'</small></span>'+(t.priority?'<span class="tag">Priority</span>':'')+icon('next')+'</button></div>'}
+const list=a=>a.length?a.map(row).join(''):'<p class="empty">No tasks here. Try another filter or add a task.</p>'
+function roadmap(){return '<aside class="card"><div class="heading"><h2>Boss progression</h2><span class="number">'+count(bosses)+' / '+bosses.length+'</span></div><div class="track"><i style="width:'+100*count(bosses)/bosses.length+'%"></i></div>'+bosses.map(t=>'<button class="boss '+(next===t?'active':'')+'" data-a="view:'+t.id+'"><span class="node '+(t.done?'won':'')+'">'+(t.done?icon('check'):'')+'</span>'+sprite(t,31)+'<span class="grow">'+esc(t.title)+'</span>'+(next===t?'<span class="tag">Next up</span>':t.done?'<small>Defeated</small>':t.id==='queen'?'<small>Optional</small>':'')+'</button>').join('')+'</aside>'}
+function hero(){
+let n=['destroy','twins','prime'].filter(done).length,stage=done('moon')?'Post–Moon Lord':done('golem')?'Lunar events':done('plant')?'Post-Plantera':n===3?'Pre-Plantera':n?'Mech bosses':'Early Hardmode'
+return '<section class="hero"><canvas width="500" height="110"></canvas><div class="copy"><div class="eyebrow"><b>Expert Mode</b> <span>•</span> Melee <span>•</span> v1.4.6.2</div><h1>'+stage+'</h1><div class="stats">'+[['heart','life','Life'],['star','mana','Mana'],['shield','defense','Defense']].map(([i,k,l])=>'<span>'+pixel(i,19)+'<b>'+profile[k]+'</b> '+l+'</span>').join('')+act('stats',icon('edit'),'sub','Edit stats')+'</div></div></section>'}
+function intro(title,sub,btn=''){return '<div class="heading intro"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+btn+'</div>'}
+const add=()=>act('add',icon('plus')+'Add task','primary')
+function render(){
+if(!state)return
+section=decodeURIComponent(location.hash.slice(1));if(!pages.includes(section))section='Overview'
+tasks=state.tasks.filter(t=>!t.archived).sort((a,b)=>(b.added||0)-(a.added||0));profile=state.profile
+bosses=tasks.filter(t=>t.group==='Bosses'&&t.source==='Guide');next=bosses.find(t=>!t.done&&!gate(t)&&!(t.id==='queen'&&['destroy','twins','prime'].some(done)))
+focusList=tasks.filter(step)
+$('nav').innerHTML=pages.map(k=>'<a class="'+(k===section?'current':'')+'" href="#'+k+'">'+icon(k)+k+'</a>').join('')
+if(section==='Overview'){
+let open=focusList.filter(t=>!t.done)
+main.innerHTML=hero()+'<div class="cols"><div><section class="card"><div class="heading"><h2>Up next</h2>'+add()+'</div><div class="summary"><span>'+count(focusList)+' of '+focusList.length+' priorities complete</span>'+link('Checklist','View checklist')+'</div><div class="track"><i style="width:'+100*count(focusList)/(focusList.length||1)+'%"></i></div>'+(open.length?list(open):'<p>Priorities complete. Star a task in your checklist or open the next boss.</p>')+'</section><section class="card recent"><div class="heading"><h2>Latest updates</h2>'+act('help','Import & export','sub')+'</div>'+tasks.filter(t=>t.updated).sort((a,b)=>b.updated-a.updated).slice(0,4).map(t=>act('view:'+t.id,sprite(t,22)+esc(t.title)+'<small>'+new Date(t.updated).toLocaleDateString()+'</small>','log')).join('')+act('help','Manage backups and import suggestions','log')+'</section></div>'+roadmap()+'</div>';landscape()
+}else if(section==='Loadout'){
+main.innerHTML=hero()+intro('Loadout','Compare your saved gear with the melee build. Select a slot to update it.',act('stats','Edit stats','primary'))+'<div class="gear">'+[[0,3,'Armor'],[14,16,'Weapons'],[3,9,'Accessories'],[9,14,'Equipment']].map(([a,b,l])=>'<section class="card"><h2>'+l+'</h2>'+state.slots.slice(a,b).map((s,j)=>{let i=a+j;return act('gear:'+i,img(state.targets[i],32)+'<span class="grow"><small>'+s+'</small><strong>'+esc(profile.gear[i]||'Unconfirmed')+'</strong><small>Goal · '+esc(state.targets[i])+'</small></span>'+icon('edit'),'slot')}).join('')+'</section>').join('')+'</div>';landscape()
+}else if(section==='Field guide'){
+main.innerHTML=intro('Field guide','Recipes, strategies and official wiki links from your playthrough.',act('help','Import & export','primary'))+'<input id="query" placeholder="Find an item, ingredient or strategy…" aria-label="Search guide" value="'+esc(q)+'"><div id="results"></div>';results()
+}else{
+main.innerHTML=intro('Checklist',count(tasks)+' of '+tasks.length+' entries complete, including optional alternatives.',add())+'<div class="filters">'+['All','Priority','Open','Done','Archived'].map(f=>act('filter:'+f,f,f===filter?'selected':'')).join('')+'<select id="category" aria-label="Category">'+options(['All categories',...state.groups],category)+'</select></div><div class="card">'+list((filter==='Archived'?state.tasks.filter(t=>t.archived):tasks).filter(t=>(category==='All categories'||category===t.group)&&(filter==='Priority'?step(t):filter==='Done'?t.done:filter==='Open'?!t.done:true)).sort((a,b)=>Number(!!b.priority)-Number(!!a.priority)))+'</div>'}
+}
+function options(a,v){return a.map(s=>'<option '+(s===v?'selected':'')+'>'+esc(s)+'</option>').join('')}
+const matches=(t,s)=>[t.title,t.note,t.personal,t.wiki,t.group,JSON.stringify(specs[t.id])].join(' ').toLowerCase().includes(s.trim().toLowerCase())
+function results(){$('#results').innerHTML=state.groups.map(g=>{let a=tasks.filter(t=>t.group===g&&matches(t,q));return a.length?'<h2>'+g+'</h2><div class="guides">'+a.map(guideCard).join('')+'</div>':''}).join('')||'<p>No matching entries.</p>'}
+function show(s){modal.innerHTML=act('close',icon('close'),'close','Close')+s;if(!modal.open)modal.showModal();modal.scrollTop=0}
+const field=(l,n,v='',type='text')=>'<label>'+l+'<input type="'+type+'" name="'+n+'" value="'+esc(v)+'" '+(type==='number'?'min="0" max="9999" required':n==='title'?'maxlength="120" required':'')+'></label>'
+function form(title,inner,cb){show('<h2>'+title+'</h2><form>'+inner+'<button class="primary">Save changes</button></form>');$('form').onsubmit=e=>{e.preventDefault();cb(Object.fromEntries(new FormData(e.target)))}}
+function handle(key){
+let [cmd,id]=key.split(':'),t=state&&find(id),patch=(x,m)=>sync({action:'edit',id,...x},m)
+if(cmd==='exchange')return importData();if(cmd==='portable')return portable();if(cmd==='retry')return sync()
+if(cmd==='close')return modal.close()
+if(!state||busy)return
+if(cmd==='toggle')return patch({done:!t.done},t.done?'Task reopened':'Completed · '+t.title)
+if(cmd==='prio')return patch({priority:!step(t),dismissed:step(t)},step(t)?'Removed from Up next':'Added to priorities')
+if(cmd==='archive')return patch({archived:!t.archived},t.archived?'Task restored':'Moved to Archived')
+if(cmd==='filter'){filter=id;render();return}
+if(cmd==='stats')return form('Character stats',['life','mana','defense'].map(k=>field(k.toUpperCase(),k,profile[k],'number')).join(''),d=>sync({action:'profile',life:+d.life,mana:+d.mana,defense:+d.defense},'Stats saved'))
+if(cmd==='gear')return form(state.slots[id],field('Equipped item','item',profile.gear[id])+'<p>Suggested · '+state.targets[id]+'</p>',d=>sync({action:'profile',slot:state.slots[id],item:d.item},'Loadout updated'))
+if(cmd==='help')return exchange()
+if(cmd==='backup'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='TerraLog.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
+if(cmd==='search'){show('<h2>Search everything</h2><input id="lookup" aria-label="Search" placeholder="Items, tasks, bosses, notes…"><div id="hits"></div>');let el=$('#lookup');el.oninput=()=>{$('#hits').innerHTML=list(tasks.filter(t=>matches(t,el.value)))};el.oninput();el.focus();return}
+if(cmd==='add'||cmd==='edit'){return form(t?'Edit task':'Add task',field('Task name','title',t?.title)+'<label>Category<select name="group">'+options(state.groups,t?.group||category)+'</select></label><label>Instructions<textarea name="note" maxlength="3000">'+esc(t?.note)+'</textarea></label>'+field('Official wiki page name (optional)','wiki',t?.wiki)+'<label class="tick"><input type="checkbox" name="priority" '+(!t||t.priority?'checked':'')+'> Show in Up next</label>',d=>{filter='All';category='All categories';sync({...d,custom:true,dismissed:!d.priority,priority:!!d.priority,action:t?'edit':'add',id},'Task saved')})}
+if(cmd==='view')return viewTask(t)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b){e.preventDefault();handle(b.dataset.a)}else if(e.target.closest('.avatar'))handle('stats');else if(e.target.closest('.search'))handle('search')})
+document.onchange=e=>{if(e.target.id==='category'){category=e.target.value;render()}}
+document.oninput=e=>{if(e.target.id==='query'){q=e.target.value;results()}}
+document.onkeydown=e=>{if(e.key==='/'&&!modal.open&&!e.target.matches('input,textarea')){e.preventDefault();handle('search')}}
+window.onhashchange=()=>{modal.close();filter='All';category='All categories';q='';render();scrollTo(0,0)}
+function refresh(){if(!document.hidden&&!modal.open&&!document.activeElement.matches('input,textarea,select'))sync()}
+window.onfocus=refresh;setInterval(refresh,20000);sync()
+</script></body></html>
+
