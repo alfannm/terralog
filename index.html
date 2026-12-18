@@ -243,7 +243,8 @@ return {id:uid(),name:'My world',mode,build,game,order,slots,targets,groups,auto
 function portable(site=false){
 let copy=document.documentElement.cloneNode(true)
 for(let el of copy.querySelectorAll('dialog,main,#toast,nav,#tools')){el.innerHTML='';el.removeAttribute('open')}
-let script=copy.querySelector('script')
+let script=Array.from(copy.querySelectorAll('script')).find(el=>el.textContent.includes('const snapshot='))
+for(let other of copy.querySelectorAll('script'))if(other!==script)other.remove()
 script.textContent=script.textContent.replace(/^const snapshot=.*$/m,()=> 'const snapshot='+JSON.stringify(site?template():{...state,id:uid()}).replaceAll('<','\\u003c').replaceAll('>','\\u003e'))
 download(site?'index.html':'TerraLog-'+nowDate()+'.html','text/html','<!doctype html>'+copy.outerHTML)
 }
@@ -335,14 +336,25 @@ if(g==='one')return n?'':'Any mechanical boss'
 if(g==='all')return n===3?'':'All mechanical bosses · '+n+'/3'
 return done(g)||!find(g)?'':find(g).title
 }
-function have(t,i){return Math.max(0,Math.min(specs[t.id].parts[i].qty,Math.floor(+t.collected?.[i]||0)))}
+function wormPartner(t){
+if(!['summon','destroy'].includes(t.id))return
+let other=find(t.id==='summon'?'destroy':'summon')
+if(other&&JSON.stringify(specs.destroy.parts)===JSON.stringify(specs.summon.parts))return other
+}
+function have(t,i){
+let partner=wormPartner(t),qty=specs[t.id].parts[i].qty
+return Math.max(0,Math.min(qty,Math.floor(Math.max(+t.collected?.[i]||0,+partner?.collected?.[i]||0))))
+}
+function setCount(t,i,v){
+for(let row of [t,wormPartner(t)].filter(Boolean)){(row.collected??=[])[i]=v;row.updated=Date.now()}
+}
 function progress(t){let a=specs[t.id]?.parts||[];return a.filter((p,i)=>have(t,i)===p.qty).length}
 function detail(t){
 let s=specs[t.id],g=gate(t)
 if(!s)return ''
 let summon=!t.custom&&{twins:'Mechanical Eye',prime:'Mechanical Skull',destroy:'Mechanical Worm'}[t.id]
 let heading=t.group==='Bosses'?'How to summon':t.id==='knife'?'Invasion setup':['shield','arena','buff','life','lantern','torch'].includes(t.id)?'Supplies':s.parts.length?'Recipe':'Where to find it'
-return '<div class="details">'+(g?'<div class="locked">After '+esc(g)+'</div>':'')+'<small>'+heading+'</small><strong>'+esc(s.method)+'</strong>'+(summon?'<div class="station">'+img(summon,28)+'<span>Make at a Mythril or Orichalcum Anvil</span></div>':'')+(s.parts.length?'<div class="ingredients">'+s.parts.map((p,i)=>'<div class="ingredient">'+img(p.label,30)+'<div class="grow"><a href="https://terraria.wiki.gg/wiki/'+encodeURIComponent((Object.hasOwn(aliases,p.label)?aliases[p.label]:p.label).replaceAll('’',"'").replaceAll(' ','_'))+'" target="_blank" rel="noopener">'+esc(p.label)+'</a><small>'+esc(p.hint)+'</small></div><div class="amount"><input data-count="'+i+'" type="number" min="0" max="'+p.qty+'" aria-label="Collected '+esc(p.label)+'" value="'+have(t,i)+'" inputmode="numeric"><span> / '+p.qty+'</span><button type="button" class="fill '+(have(t,i)===p.qty?'full':'')+'" data-fill="'+i+'" aria-label="Toggle full amount of '+esc(p.label)+'">'+icon('check')+'</button></div></div>').join('')+'</div><small>Quantities save per task. Tap a check to fill the amount.</small>':'')+'</div>'
+return '<div class="details">'+(g?'<div class="locked">After '+esc(g)+'</div>':'')+(wormPartner(t)?'<small>One Mechanical Worm shared between crafting and The Destroyer.'+(done('summon')?' Crafting complete.':'')+'</small>':'')+'<small>'+heading+'</small><strong>'+esc(s.method)+'</strong>'+(summon?'<div class="station">'+img(summon,28)+'<span>Make at a Mythril or Orichalcum Anvil</span></div>':'')+(s.parts.length?'<div class="ingredients">'+s.parts.map((p,i)=>'<div class="ingredient">'+img(p.label,30)+'<div class="grow"><a href="https://terraria.wiki.gg/wiki/'+encodeURIComponent((Object.hasOwn(aliases,p.label)?aliases[p.label]:p.label).replaceAll('’',"'").replaceAll(' ','_'))+'" target="_blank" rel="noopener">'+esc(p.label)+'</a><small>'+esc(p.hint)+'</small></div><div class="amount"><input data-count="'+i+'" type="number" min="0" max="'+p.qty+'" aria-label="Collected '+esc(p.label)+'" value="'+have(t,i)+'" inputmode="numeric"><span> / '+p.qty+'</span><button type="button" class="fill '+(have(t,i)===p.qty?'full':'')+'" data-fill="'+i+'" aria-label="Toggle full amount of '+esc(p.label)+'">'+icon('check')+'</button></div></div>').join('')+'</div><small>Quantities save per task. Tap a check to fill the amount.</small>':'')+'</div>'
 }
 function itemMeta(t){
 let s=specs[t.id],g=gate(t)
@@ -359,7 +371,7 @@ show('<h2>'+sprite(t,38)+esc(t.title)+'</h2><small>'+esc(t.group)+' · '+esc(t.s
 modal.querySelectorAll('[data-count]').forEach(el=>{
 let b=modal.querySelector('[data-fill="'+el.dataset.count+'"]')
 function save(){let i=+el.dataset.count,v=Math.min(+el.max,Math.max(0,Math.floor(+el.value||0)))
-if(v!==have(t,i)&&!commit(()=>{(t.collected??=[])[i]=v;t.updated=Date.now()},'',false))v=have(t,i)
+if(v!==have(t,i)&&!commit(()=>{setCount(t,i,v)},'',false))v=have(t,i)
 el.value=v;b.classList.toggle('full',el.value===el.max)}
 el.onchange=save;b.onclick=()=>{el.value=el.value===el.max?0:el.max;save()}
 })
@@ -402,21 +414,23 @@ function notify(s){if(modal.open){let n=modal.querySelector("#feedback");if(!n){
 let term='',matFilter='Pinned',supplies=[]
 function materials(){
 let map=new Map()
-for(let t of tasks.filter(t=>!t.done&&(matFilter==='All open'||(matFilter==='Ready now'?!gate(t):step(t))))){
+let goals=tasks.filter(t=>!t.done&&(matFilter==='All open'||(matFilter==='Ready now'?!gate(t):step(t))))
+for(let t of goals){
+if(t.id==='destroy'&&wormPartner(t)&&(done('summon')||goals.includes(find('summon'))))continue
 specs[t.id]?.parts.forEach((p,i)=>{
 let k=norm(p.label),m=map.get(k)||{label:p.label,qty:0,have:0,rows:[]}
 m.qty+=p.qty;m.have+=have(t,i);m.rows.push({t,i,p});map.set(k,m)
 })}
 supplies=[...map.values()].sort((a,b)=>Number(a.have===a.qty)-Number(b.have===b.qty)||a.label.localeCompare(b.label))
 let missing=supplies.filter(x=>x.qty>x.have)
-main.innerHTML=intro('Materials',missing.length+' ingredients left to gather. Amounts are shared across the goals shown.',act('copylist','Copy list','primary'))+'<div class="filters">'+['Pinned','Ready now','All open'].map(f=>act('mat:'+f,f,matFilter===f?'selected':'')).join('')+'</div><div class="guides">'+supplies.map((m,j)=>'<section class="card supply"><div class="heading">'+img(m.label,32)+'<h2 class="grow">'+esc(m.label)+'</h2><span class="tag">'+(m.qty===m.have?'Ready':m.qty-m.have+' left')+'</span></div><div class="track"><i style="width:'+100*m.have/m.qty+'%"></i></div><div class="amount">Collected <input aria-label="Total collected '+esc(m.label)+'" type="number" inputmode="numeric" data-mat="'+j+'" value="'+m.have+'" min="0" max="'+m.qty+'"> / '+m.qty+act('fill:'+j,icon('check'),'fill '+(m.have===m.qty?'full':''),'Toggle full amount for '+m.label)+'</div>'+m.rows.map(({t,i,p})=>act('view:'+t.id,'<span class="grow">'+esc(t.title)+'<small>'+esc(p.hint)+'</small></span><small>'+have(t,i)+' / '+p.qty+'</small>'+icon('next'),'slot')).join('')+'</section>').join('')+'</div>'+(!supplies.length?'<section class="card"><p>No recipes in this view. Star a checklist task with ingredients or add your own.</p>'+link('Checklist','Open checklist →')+'</section>':'')
+main.innerHTML=intro('Materials',missing.length+' ingredients left to gather. Totals combine the goals shown. The Mechanical Worm is counted once.',act('copylist','Copy list','primary'))+'<div class="filters">'+['Pinned','Ready now','All open'].map(f=>act('mat:'+f,f,matFilter===f?'selected':'')).join('')+'</div><div class="guides">'+supplies.map((m,j)=>'<section class="card supply"><div class="heading">'+img(m.label,32)+'<h2 class="grow">'+esc(m.label)+'</h2><span class="tag">'+(m.qty===m.have?'Ready':m.qty-m.have+' left')+'</span></div><div class="track"><i style="width:'+100*m.have/m.qty+'%"></i></div><div class="amount">Collected <input aria-label="Total collected '+esc(m.label)+'" type="number" inputmode="numeric" data-mat="'+j+'" value="'+m.have+'" min="0" max="'+m.qty+'"> / '+m.qty+act('fill:'+j,icon('check'),'fill '+(m.have===m.qty?'full':''),'Toggle full amount for '+m.label)+'</div>'+m.rows.map(({t,i,p})=>act('view:'+t.id,'<span class="grow">'+esc(t.title)+'<small>'+esc(p.hint)+'</small></span><small>'+have(t,i)+' / '+p.qty+'</small>'+icon('next'),'slot')).join('')+'</section>').join('')+'</div>'+(!supplies.length?'<section class="card"><p>No recipes in this view. Star a checklist task with ingredients or add your own.</p>'+link('Checklist','Open checklist →')+'</section>':'')
 }
 function distribute(m,n){
 let delta=Math.max(0,Math.min(m.qty,Math.floor(n||0)))-m.have
 if(!delta)return materials()
 commit(()=>{for(let {t,i,p} of delta<0?[...m.rows].reverse():m.rows){
 let old=have(t,i),v=Math.max(0,Math.min(p.qty,old+delta))
-if(old!==v){(t.collected??=[])[i]=v;t.updated=Date.now();delta-=v-old}
+if(old!==v){setCount(t,i,v);delta-=v-old}
 if(!delta)break
 }},'Updated '+m.label)
 }
